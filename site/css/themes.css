@@ -1,0 +1,80 @@
+/* Theme: Parchemin & Sepia */
+[data-theme="parchemin"] {
+    --bg-primary: #f5f0e8;
+    --bg-secondary: #fffdf7;
+    --bg-card: #fffdf7;
+    --bg-nav: #faf7f0;
+    --text-primary: #2c1810;
+    --text-secondary: #5c4033;
+    --text-muted: #8b7355;
+    --accent: #8b4513;
+    --accent-hover: #a0522d;
+    --accent-subtle: rgba(139, 69, 19, 0.1);
+    --border: #d4c5a9;
+    --border-nav: #d4c5a9;
+    --card-shadow: 0 2px 12px rgba(44, 24, 16, 0.08);
+    --font-heading: 'Cormorant Garamond', serif;
+    --font-body: 'Source Serif 4', Georgia, serif;
+}
+
+
+/* Apply theme variables */
+body {
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    font-family: var(--font-body);
+    transition: background-color 0.3s, color 0.3s;
+}
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    color: var(--text-primary);
+}
+
+.themed-nav {
+    background-color: var(--bg-nav);
+    border-bottom: 1px solid var(--border-nav);
+}
+
+.themed-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border);
+    box-shadow: var(--card-shadow);
+}
+
+.themed-accent {
+    color: var(--accent);
+}
+
+.themed-btn {
+    background-color: var(--accent);
+    color: var(--bg-primary);
+}
+.themed-btn:hover {
+    background-color: var(--accent-hover);
+}
+
+.themed-btn-outline {
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+}
+.themed-btn-outline:hover {
+    border-color: var(--accent);
+}
+
+.themed-text-secondary {
+    color: var(--text-secondary);
+}
+
+.themed-text-muted {
+    color: var(--text-muted);
+}
+
+.themed-border {
+    border-color: var(--border);
+}
+
+.themed-bg-secondary {
+    background-color: var(--bg-secondary);
+}
+

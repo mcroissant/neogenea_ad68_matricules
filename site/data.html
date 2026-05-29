@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="parchemin">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Données & Modèles — Neogenea</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/themes.css">
+</head>
+<body class="min-h-screen">
+
+<nav class="themed-nav px-6 py-4">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+        <a href="index.html" class="text-xl font-bold themed-accent">Neogenea</a>
+        <div class="flex items-center gap-6 text-sm">
+            <a href="search.html" class="hover:opacity-80">Recherche</a>
+            <a href="methodology.html" class="hover:opacity-80">Méthodologie</a>
+            <a href="data.html" class="themed-accent">Données</a>
+        </div>
+    </div>
+</nav>
+
+<main class="max-w-3xl mx-auto px-6 py-12">
+
+    <h1 class="text-4xl mb-4">Données & Modèles</h1>
+    <p class="themed-text-muted mb-12">Artefacts publiés du projet Neogenea. Libres d'utilisation pour la recherche et les usages non commerciaux.</p>
+
+    <section class="mb-16">
+        <h2 class="text-2xl mb-6">Jeux de données</h2>
+        <div class="space-y-4">
+
+            <div class="themed-card rounded-xl p-6">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <h3 class="text-lg font-semibold">AD68 Mulhouse — Index soldats</h3>
+                        <p class="themed-text-muted text-sm mt-1">Fiches curées (nom, prénom) du Bureau de Mulhouse, classes 1893–1921. Vérité terrain vérifiée manuellement.</p>
+                    </div>
+                    <span class="themed-bg-secondary themed-accent px-3 py-1 rounded-full text-xs" id="dataIndexCount">…</span>
+                </div>
+                <div class="mt-4 flex gap-3">
+                    <span class="text-xs themed-bg-secondary px-2 py-1 rounded">JSON</span>
+                    <span class="text-xs themed-bg-secondary px-2 py-1 rounded">Extraction structurée</span>
+                    <span class="text-xs themed-bg-secondary px-2 py-1 rounded">En croissance</span>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="mb-16">
+        <h2 class="text-2xl mb-6">Modèles</h2>
+        <div class="space-y-4">
+
+            <div class="themed-card rounded-xl p-6">
+                <h3 class="text-lg font-semibold">Qwen3-VL-4B — Extraction de fiches (LoRA)</h3>
+                <p class="themed-text-muted text-sm mt-2">Affiné sur données AD68 pour l'extraction structurée de fiches matricules. Extrait nom et prénom à partir d'une image recadrée.</p>
+                <div class="mt-4 grid grid-cols-2 gap-4 text-sm">
+                    <div><span class="themed-text-muted">Modèle de base :</span> Qwen/Qwen3-VL-4B-Instruct</div>
+                    <div><span class="themed-text-muted">Méthode :</span> LoRA (r=16, α=32)</div>
+                    <div><span class="themed-text-muted">Entraînement :</span> 797 fiches, 4 époques</div>
+                    <div><span class="themed-text-muted">Précision :</span> 76% tout correct (tolérant)</div>
+                </div>
+            </div>
+
+
+        </div>
+    </section>
+
+    <section class="mb-16">
+        <h2 class="text-2xl mb-6">Archives sources</h2>
+        <div class="space-y-4 themed-text-secondary">
+            <div class="themed-card rounded-xl p-6">
+                <h3 class="text-lg font-semibold mb-2">AD68 — Archives du Haut-Rhin</h3>
+                <p class="text-sm themed-text-muted mb-3">Bureau de Mulhouse, série 18AL2, classes 1893–1921</p>
+                <ul class="text-sm space-y-1">
+                    <li>114 volumes, 56 987 pages numérisées</li>
+                    <li>Format fiche individuelle</li>
+                    <li><a href="https://archives68.alsace.eu" class="themed-accent hover:underline">archives68.alsace.eu</a></li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section>
+        <h2 class="text-2xl mb-6">Contribuer</h2>
+        <div class="themed-card rounded-xl p-6">
+            <p class="themed-text-secondary mb-4">
+                Nous recherchons des bénévoles pour vérifier et corriger les transcriptions.
+                Plus nous collectons de corrections, meilleur devient le modèle.
+                Aucune compétence technique requise — juste savoir lire l'écriture manuscrite du XIXe siècle.
+            </p>
+            <p class="themed-text-secondary mb-6">
+                Si vous êtes développeur ou chercheur et souhaitez contribuer au pipeline,
+                le projet est open source.
+            </p>
+            <a href="https://github.com/mcroissant/neogenea_ad68_matricules" class="inline-block themed-btn px-5 py-3 rounded-lg font-semibold">
+                Voir sur GitHub
+            </a>
+        </div>
+    </section>
+
+</main>
+
+<footer class="themed-border border-t px-6 py-8 text-center themed-text-muted text-sm mt-16">
+    Neogenea — Matthieu Croissant, 2026.
+</footer>
+
+<script src="js/theme.js"></script>
+<script>
+fetch('data/index.json').then(r => r.json()).then(data => {
+    const n = data.length.toLocaleString('fr-FR');
+    document.getElementById('dataIndexCount').textContent = n + ' fiches';
+});
+</script>
+</body>
+</html>
