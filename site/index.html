@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="parchemin">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neogenea — Retrouvez vos ancêtres soldats d'Alsace</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/themes.css">
+</head>
+<body>
+
+<nav class="themed-nav px-6 py-4">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+        <a href="index.html" class="text-xl font-bold themed-accent">Neogenea</a>
+        <div class="flex items-center gap-6 text-sm">
+            <a href="search.html" class="hover:opacity-80">Recherche</a>
+            <a href="progress.html" class="hover:opacity-80">Avancement</a>
+            <a href="methodology.html" class="hover:opacity-80">Méthodologie</a>
+            <a href="data.html" class="hover:opacity-80">Données</a>
+        </div>
+    </div>
+</nav>
+
+<main class="max-w-6xl mx-auto px-6">
+
+    <section class="py-20 text-center">
+        <h1 class="text-5xl md:text-6xl mb-6">57 000 histoires de soldats<br>à redécouvrir</h1>
+        <p class="text-xl themed-text-muted max-w-2xl mx-auto mb-8">
+            Des milliers de fiches matricules militaires d'Alsace, manuscrites il y a plus d'un siècle,
+            deviennent enfin recherchables par nom. Retrouvez la trace de vos ancêtres.
+        </p>
+        <div class="flex gap-4 justify-center flex-wrap">
+            <a href="search.html" class="themed-btn px-6 py-3 rounded-lg font-semibold">
+                Rechercher un soldat
+            </a>
+            <a href="https://github.com/mcroissant/neogenea_ad68_matricules" class="themed-btn-outline px-6 py-3 rounded-lg">
+                Rejoindre le projet
+            </a>
+        </div>
+        <a href="methodology.html" class="inline-block mt-4 text-sm themed-text-muted hover:opacity-80">
+            Comment ça marche →
+        </a>
+    </section>
+
+    <section class="grid grid-cols-2 md:grid-cols-4 gap-4 py-12">
+        <div class="themed-card rounded-xl p-6 text-center">
+            <div class="text-3xl font-bold themed-accent" id="totalCount">...</div>
+            <div class="text-sm themed-text-muted mt-1">Fiches dans l'archive</div>
+        </div>
+        <div class="themed-card rounded-xl p-6 text-center">
+            <div class="text-3xl font-bold themed-accent" id="indexedCount">...</div>
+            <div class="text-sm themed-text-muted mt-1">Soldats indexes</div>
+        </div>
+        <div class="themed-card rounded-xl p-6 text-center">
+            <div class="text-3xl font-bold themed-accent">1893–1921</div>
+            <div class="text-sm themed-text-muted mt-1">Classes couvertes</div>
+        </div>
+        <div class="themed-card rounded-xl p-6 text-center">
+            <div class="text-3xl font-bold themed-accent">Mulhouse</div>
+            <div class="text-sm themed-text-muted mt-1">Bureau de recrutement</div>
+        </div>
+    </section>
+
+    <section class="py-16">
+        <h2 class="text-3xl mb-6">Qu'est-ce qu'une fiche matricule ?</h2>
+        <div class="grid md:grid-cols-2 gap-8 items-center">
+            <div class="themed-text-secondary space-y-4">
+                <p>
+                    Les fiches matricules sont des registres individuels établis pour chaque conscrit français
+                    à partir de 1867. Chaque fiche contient le nom du soldat, ses détails de naissance,
+                    son signalement physique et l'intégralité de son parcours militaire.
+                </p>
+                <p>
+                    Pour les généalogistes, ces fiches sont des mines d'or — souvent le document officiel
+                    le plus détaillé sur la vie d'un ancêtre. Mais avec des dizaines de milliers de fiches
+                    manuscrites par archive, trouver une personne précise exige de connaître son numéro
+                    matricule ou de feuilleter les index des classes potentielles d'un ancêtre.
+                </p>
+                <p>
+                    <strong class="themed-accent">Notre objectif :</strong> rendre chaque fiche recherchable par nom,
+                    en utilisant l'IA pour lire automatiquement l'écriture manuscrite.
+                </p>
+            </div>
+            <div class="themed-card rounded-xl p-4">
+                <img src="https://archives68.alsace.eu/images/98e197cb-c14f-45c9-aad2-3edee442a2e7_img-notice.jpg"
+                     alt="Exemple de fiche matricule" class="rounded-lg w-full">
+                <p class="text-sm themed-text-muted mt-2 text-center">
+                    Fiche matricule — Bureau de Mulhouse, classe 1893
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16">
+        <h2 class="text-3xl mb-8">Du registre manuscrit à l'index recherchable</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+            <div class="themed-card rounded-xl p-6">
+                <div class="text-4xl mb-4 themed-accent">1</div>
+                <h3 class="text-xl mb-2">Les registres</h3>
+                <p class="themed-text-muted">
+                    Des dizaines de milliers de fiches manuscrites conservées aux Archives du Haut-Rhin.
+                    Chaque fiche raconte l'histoire d'un homme : son identité, son parcours, sa vie militaire.
+                </p>
+            </div>
+            <div class="themed-card rounded-xl p-6">
+                <div class="text-4xl mb-4 themed-accent">2</div>
+                <h3 class="text-xl mb-2">La lecture automatique</h3>
+                <p class="themed-text-muted">
+                    Une intelligence artificielle entraînée à lire l'écriture du XIXe siècle
+                    déchiffre chaque fiche et en extrait le nom, le prénom et le numéro matricule.
+                </p>
+            </div>
+            <div class="themed-card rounded-xl p-6">
+                <div class="text-4xl mb-4 themed-accent">3</div>
+                <h3 class="text-xl mb-2">La vérification humaine</h3>
+                <p class="themed-text-muted">
+                    Des passionnés de généalogie vérifient et corrigent les lectures.
+                    Ensemble, nous rendons ces archives accessibles à tous.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 text-center">
+        <h2 class="text-3xl mb-4">Participez à l'aventure</h2>
+        <p class="themed-text-muted max-w-xl mx-auto mb-8">
+            Savez-vous lire l'écriture manuscrite ancienne ? Aidez-nous à rendre ces archives accessibles.
+            Chaque vérification est un pas de plus vers un index complet des soldats de Mulhouse.
+        </p>
+        <a href="https://github.com/mcroissant/neogenea_ad68_matricules" class="themed-btn px-6 py-3 rounded-lg font-semibold">
+            Rejoindre le projet
+        </a>
+    </section>
+
+</main>
+
+<footer class="themed-border border-t px-6 py-8 text-center themed-text-muted text-sm">
+    Neogenea — Matthieu Croissant, 2026. Projet de recherche, non affilié à un service d'archives.
+</footer>
+
+<script src="js/theme.js"></script>
+<script>
+fetch('data/index.json').then(r => r.json()).then(data => {
+    document.getElementById('indexedCount').textContent = data.length.toLocaleString('fr-FR');
+});
+fetch('data/progress.json').then(r => r.json()).then(data => {
+    const total = data.years.reduce((s, y) => s + y.total, 0);
+    document.getElementById('totalCount').textContent = total.toLocaleString('fr-FR');
+});
+</script>
+</body>
+</html>
