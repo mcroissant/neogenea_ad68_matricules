@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="parchemin">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Avancement — Neogenea</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/themes.css">
+<style>
+.progress-bar { height: 24px; border-radius: 4px; overflow: hidden; display: flex; }
+.progress-bar .seg-verified { background: var(--accent, #4ecca3); }
+.progress-bar .seg-auto { background: #f0a500; }
+.progress-bar .seg-remaining { background: var(--bg-card, #16213e); }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; font-size: 13px; }
+.legend .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; margin-right: 4px; vertical-align: middle; }
+</style>
+</head>
+<body class="min-h-screen">
+
+<nav class="themed-nav px-6 py-4">
+    <div class="max-w-6xl mx-auto flex items-center justify-between">
+        <a href="index.html" class="text-xl font-bold themed-accent">Neogenea</a>
+        <div class="flex items-center gap-6 text-sm">
+            <a href="search.html" class="hover:opacity-80">Recherche</a>
+            <a href="progress.html" class="themed-accent">Avancement</a>
+            <a href="methodology.html" class="hover:opacity-80">Methodologie</a>
+            <a href="data.html" class="hover:opacity-80">Donnees</a>
+        </div>
+    </div>
+</nav>
+
+<main class="max-w-4xl mx-auto px-6 py-12">
+
+    <h1 class="text-3xl mb-2">Avancement de la transcription</h1>
+    <p class="themed-text-muted mb-8">Progression par classe militaire — Bureau de recrutement de Mulhouse.</p>
+
+    <div class="themed-card rounded-xl p-6 mb-8">
+        <div class="grid grid-cols-3 gap-4 text-center mb-4">
+            <div>
+                <div class="text-2xl font-bold themed-accent" id="totalVerified">—</div>
+                <div class="text-sm themed-text-muted">Verifies</div>
+            </div>
+            <div>
+                <div class="text-2xl font-bold" style="color:#f0a500" id="totalAuto">—</div>
+                <div class="text-sm themed-text-muted">Transcription auto (&gt;95%)</div>
+            </div>
+            <div>
+                <div class="text-2xl font-bold themed-text-muted" id="totalRemaining">—</div>
+                <div class="text-sm themed-text-muted">Restants</div>
+            </div>
+        </div>
+        <div class="progress-bar" id="totalBar"></div>
+        <div class="legend">
+            <span><span class="dot seg-verified"></span>Verifie manuellement</span>
+            <span><span class="dot seg-auto"></span>Transcription automatique (&gt;95% confiance)</span>
+            <span><span class="dot seg-remaining"></span>Non transcrit</span>
+        </div>
+    </div>
+
+    <div class="space-y-4" id="yearRows"></div>
+
+</main>
+
+<script src="js/theme.js"></script>
+<script>
+async function loadProgress() {
+    const resp = await fetch('data/progress.json');
+    const data = await resp.json();
+
+    let totalVerified = 0, totalAuto = 0, totalAll = 0;
+
+    const container = document.getElementById('yearRows');
+    container.innerHTML = '';
+
+    for (const row of data.years) {
+        totalVerified += row.verified;
+        totalAuto += row.auto;
+        totalAll += row.total;
+
+        const vPct = (row.verified / row.total * 100).toFixed(1);
+        const aPct = (row.auto / row.total * 100).toFixed(1);
+        const rPct = ((row.total - row.verified - row.auto) / row.total * 100).toFixed(1);
+
+        container.innerHTML += `
+        <div class="themed-card rounded-lg p-4">
+            <div class="flex justify-between items-center mb-2">
+                <span class="font-semibold">Classe ${row.year}</span>
+                <span class="text-sm themed-text-muted">${row.verified + row.auto} / ${row.total} fiches</span>
+            </div>
+            <div class="progress-bar">
+                <div class="seg-verified" style="width:${vPct}%"></div>
+                <div class="seg-auto" style="width:${aPct}%"></div>
+                <div class="seg-remaining" style="width:${rPct}%"></div>
+            </div>
+            <div class="flex justify-between text-xs themed-text-muted mt-1">
+                <span>${row.verified} verifies</span>
+                <span>${row.auto} auto</span>
+                <span>${row.total - row.verified - row.auto} restants</span>
+            </div>
+        </div>`;
+    }
+
+    const totalRem = totalAll - totalVerified - totalAuto;
+    document.getElementById('totalVerified').textContent = totalVerified.toLocaleString('fr-FR');
+    document.getElementById('totalAuto').textContent = totalAuto.toLocaleString('fr-FR');
+    document.getElementById('totalRemaining').textContent = totalRem.toLocaleString('fr-FR');
+
+    const bar = document.getElementById('totalBar');
+    const vP = (totalVerified / totalAll * 100).toFixed(1);
+    const aP = (totalAuto / totalAll * 100).toFixed(1);
+    const rP = (totalRem / totalAll * 100).toFixed(1);
+    bar.innerHTML = `<div class="seg-verified" style="width:${vP}%"></div><div class="seg-auto" style="width:${aP}%"></div><div class="seg-remaining" style="width:${rP}%"></div>`;
+}
+
+loadProgress();
+</script>
+
+</body>
+</html>

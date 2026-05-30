@@ -16,6 +16,7 @@
         <a href="index.html" class="text-xl font-bold themed-accent">Neogenea</a>
         <div class="flex items-center gap-6 text-sm">
             <a href="search.html" class="hover:opacity-80">Recherche</a>
+            <a href="progress.html" class="hover:opacity-80">Avancement</a>
             <a href="methodology.html" class="hover:opacity-80">Méthodologie</a>
             <a href="data.html" class="hover:opacity-80">Données</a>
         </div>
@@ -45,12 +46,12 @@
 
     <section class="grid grid-cols-2 md:grid-cols-4 gap-4 py-12">
         <div class="themed-card rounded-xl p-6 text-center">
-            <div class="text-3xl font-bold themed-accent">56 987</div>
-            <div class="text-sm themed-text-muted mt-1">Fiches à découvrir</div>
+            <div class="text-3xl font-bold themed-accent" id="totalCount">...</div>
+            <div class="text-sm themed-text-muted mt-1">Fiches dans l'archive</div>
         </div>
         <div class="themed-card rounded-xl p-6 text-center">
-            <div class="text-3xl font-bold themed-accent" id="indexedCount">…</div>
-            <div class="text-sm themed-text-muted mt-1">Soldats déjà indexés</div>
+            <div class="text-3xl font-bold themed-accent" id="indexedCount">...</div>
+            <div class="text-sm themed-text-muted mt-1">Soldats indexes</div>
         </div>
         <div class="themed-card rounded-xl p-6 text-center">
             <div class="text-3xl font-bold themed-accent">1893–1921</div>
@@ -143,6 +144,10 @@
 <script>
 fetch('data/index.json').then(r => r.json()).then(data => {
     document.getElementById('indexedCount').textContent = data.length.toLocaleString('fr-FR');
+});
+fetch('data/progress.json').then(r => r.json()).then(data => {
+    const total = data.years.reduce((s, y) => s + y.total, 0);
+    document.getElementById('totalCount').textContent = total.toLocaleString('fr-FR');
 });
 </script>
 </body>

@@ -8,6 +8,23 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/themes.css">
+<style>
+.robot-tooltip {
+    display: none;
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: #fff;
+    font-size: 11px;
+    padding: 4px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    pointer-events: none;
+}
+.robot-hint:hover .robot-tooltip { display: block; }
+</style>
 </head>
 <body class="min-h-screen">
 
@@ -16,6 +33,7 @@
         <a href="index.html" class="text-xl font-bold themed-accent">Neogenea</a>
         <div class="flex items-center gap-6 text-sm">
             <a href="search.html" class="themed-accent">Recherche</a>
+            <a href="progress.html" class="hover:opacity-80">Avancement</a>
             <a href="methodology.html" class="hover:opacity-80">Méthodologie</a>
             <a href="data.html" class="hover:opacity-80">Données</a>
         </div>
@@ -105,11 +123,20 @@ function renderResults(results) {
         const viewerUrl = r.viewer_url || (r.ark_name
             ? 'https://archives68.alsace.eu/ark:/46858/' + r.ark_name
             : '');
+        const lastName = r.last_name.toUpperCase();
+        const firstName = r.first_name.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
+        const robotIcon = r.verified === false ? `<span class="robot-hint" style="opacity:0.4;display:inline-flex;padding:4px;position:relative;cursor:help">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="3"/><line x1="12" y1="8" x2="12" y2="11"/><circle cx="8" cy="16" r="1.5"/><circle cx="16" cy="16" r="1.5"/></svg>
+            <span class="robot-tooltip">Transcription automatique</span>
+            </span>` : '';
         return `
         <div class="themed-card rounded-lg p-4 flex items-center justify-between">
-            <div>
-                <span class="font-semibold text-lg">${r.last_name}</span>,
-                <span class="themed-text-secondary">${r.first_name}</span>
+            <div class="flex items-center gap-2">
+                ${robotIcon}
+                <span>
+                    <span class="font-semibold text-lg">${lastName}</span>,
+                    <span class="themed-text-secondary">${firstName}</span>
+                </span>
             </div>
             <div class="flex items-center gap-4">
                 <div class="text-right text-sm themed-text-muted">
