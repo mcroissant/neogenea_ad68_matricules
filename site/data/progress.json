@@ -10,169 +10,169 @@
       "year": "1894",
       "total": 1487,
       "verified": 486,
-      "auto": 904
+      "auto": 740
     },
     {
       "year": "1895",
       "total": 1581,
       "verified": 682,
-      "auto": 759
+      "auto": 599
     },
     {
       "year": "1896",
       "total": 1614,
       "verified": 131,
-      "auto": 1246
+      "auto": 970
     },
     {
       "year": "1897",
       "total": 1757,
       "verified": 52,
-      "auto": 1417
+      "auto": 1102
     },
     {
       "year": "1898",
       "total": 1720,
       "verified": 40,
-      "auto": 1476
+      "auto": 1177
     },
     {
       "year": "1899",
       "total": 1720,
       "verified": 51,
-      "auto": 1389
+      "auto": 1099
     },
     {
       "year": "1900",
       "total": 1693,
       "verified": 51,
-      "auto": 1362
+      "auto": 990
     },
     {
       "year": "1901",
       "total": 6,
       "verified": 0,
-      "auto": 4
+      "auto": 3
     },
     {
       "year": "1902",
       "total": 15,
       "verified": 0,
-      "auto": 12
+      "auto": 8
     },
     {
       "year": "1903",
       "total": 30,
       "verified": 0,
-      "auto": 23
+      "auto": 16
     },
     {
       "year": "1904",
       "total": 39,
       "verified": 0,
-      "auto": 29
+      "auto": 20
     },
     {
       "year": "1905",
       "total": 45,
       "verified": 0,
-      "auto": 30
+      "auto": 18
     },
     {
       "year": "1906",
       "total": 231,
       "verified": 8,
-      "auto": 173
+      "auto": 123
     },
     {
       "year": "1907",
       "total": 246,
       "verified": 10,
-      "auto": 197
+      "auto": 151
     },
     {
       "year": "1908",
       "total": 202,
       "verified": 8,
-      "auto": 153
+      "auto": 103
     },
     {
       "year": "1909",
       "total": 2773,
       "verified": 53,
-      "auto": 2322
+      "auto": 1859
     },
     {
       "year": "1910",
       "total": 2718,
       "verified": 404,
-      "auto": 1871
+      "auto": 1459
     },
     {
       "year": "1911",
       "total": 2973,
       "verified": 93,
-      "auto": 2227
+      "auto": 1669
     },
     {
       "year": "1912",
       "total": 1505,
-      "verified": 0,
-      "auto": 879
+      "verified": 133,
+      "auto": 797
     },
     {
       "year": "1913",
       "total": 2966,
-      "verified": 0,
-      "auto": 0
+      "verified": 163,
+      "auto": 1719
     },
     {
       "year": "1914",
       "total": 2132,
-      "verified": 0,
-      "auto": 0
+      "verified": 158,
+      "auto": 1133
     },
     {
       "year": "1915",
       "total": 2550,
-      "verified": 0,
-      "auto": 0
+      "verified": 218,
+      "auto": 1294
     },
     {
       "year": "1916",
       "total": 2797,
-      "verified": 0,
-      "auto": 0
+      "verified": 226,
+      "auto": 1459
     },
     {
       "year": "1917",
       "total": 2803,
-      "verified": 0,
-      "auto": 0
+      "verified": 221,
+      "auto": 1470
     },
     {
       "year": "1918",
       "total": 3956,
-      "verified": 0,
-      "auto": 0
+      "verified": 236,
+      "auto": 2194
     },
     {
       "year": "1919",
       "total": 4865,
-      "verified": 0,
-      "auto": 0
+      "verified": 210,
+      "auto": 2747
     },
     {
       "year": "1920",
       "total": 5805,
       "verified": 1079,
-      "auto": 3805
+      "auto": 2859
     },
     {
       "year": "1921",
       "total": 6604,
-      "verified": 0,
-      "auto": 0
+      "verified": 185,
+      "auto": 3767
     }
   ]
 }

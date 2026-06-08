@@ -9,11 +9,12 @@
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/themes.css">
 <style>
-.progress-bar { height: 24px; border-radius: 4px; overflow: hidden; display: flex; }
-.progress-bar .seg-verified { background: var(--accent, #4ecca3); }
-.progress-bar .seg-auto { background: #f0a500; }
-.progress-bar .seg-remaining { background: var(--bg-card, #16213e); }
-.legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px; font-size: 13px; }
+.progress-bar { height: 28px; border-radius: 6px; overflow: hidden; display: flex; position: relative; border: 1px solid var(--border); }
+.progress-bar .seg { display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; overflow: hidden; white-space: nowrap; }
+.progress-bar .seg-verified { background: var(--accent, #8b4513); color: #fff; }
+.progress-bar .seg-auto { background: #c49a3c; color: #2c1810; }
+.progress-bar .seg-remaining { background: var(--bg-card, #fffdf7); color: var(--text-muted); }
+.legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; }
 .legend .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; margin-right: 4px; vertical-align: middle; }
 </style>
 </head>
@@ -43,20 +44,15 @@
                 <div class="text-sm themed-text-muted">Verifies</div>
             </div>
             <div>
-                <div class="text-2xl font-bold" style="color:#f0a500" id="totalAuto">—</div>
-                <div class="text-sm themed-text-muted">Transcription auto (&gt;95%)</div>
+                <div class="text-2xl font-bold" style="color:#c49a3c" id="totalAuto">—</div>
+                <div class="text-sm themed-text-muted">Transcription auto (&gt;99%)</div>
             </div>
             <div>
                 <div class="text-2xl font-bold themed-text-muted" id="totalRemaining">—</div>
-                <div class="text-sm themed-text-muted">Restants</div>
+                <div class="text-sm themed-text-muted">Non transcrits</div>
             </div>
         </div>
         <div class="progress-bar" id="totalBar"></div>
-        <div class="legend">
-            <span><span class="dot seg-verified"></span>Verifie manuellement</span>
-            <span><span class="dot seg-auto"></span>Transcription automatique (&gt;95% confiance)</span>
-            <span><span class="dot seg-remaining"></span>Non transcrit</span>
-        </div>
     </div>
 
     <div class="space-y-4" id="yearRows"></div>
@@ -65,6 +61,20 @@
 
 <script src="js/theme.js"></script>
 <script>
+function barSegments(verified, auto, total) {
+    const vPct = (verified / total * 100);
+    const aPct = (auto / total * 100);
+    const rPct = ((total - verified - auto) / total * 100);
+
+    const vLabel = vPct >= 8 ? `${vPct.toFixed(0)}%` : '';
+    const aLabel = aPct >= 8 ? `${aPct.toFixed(0)}%` : '';
+    const rLabel = rPct >= 8 ? `${rPct.toFixed(0)}%` : '';
+
+    return `<div class="seg seg-verified" style="width:${vPct.toFixed(1)}%">${vLabel}</div>` +
+           `<div class="seg seg-auto" style="width:${aPct.toFixed(1)}%">${aLabel}</div>` +
+           `<div class="seg seg-remaining" style="width:${rPct.toFixed(1)}%">${rLabel}</div>`;
+}
+
 async function loadProgress() {
     const resp = await fetch('data/progress.json');
     const data = await resp.json();
@@ -79,9 +89,7 @@ async function loadProgress() {
         totalAuto += row.auto;
         totalAll += row.total;
 
-        const vPct = (row.verified / row.total * 100).toFixed(1);
-        const aPct = (row.auto / row.total * 100).toFixed(1);
-        const rPct = ((row.total - row.verified - row.auto) / row.total * 100).toFixed(1);
+        const remaining = row.total - row.verified - row.auto;
 
         container.innerHTML += `
         <div class="themed-card rounded-lg p-4">
@@ -90,14 +98,12 @@ async function loadProgress() {
                 <span class="text-sm themed-text-muted">${row.verified + row.auto} / ${row.total} fiches</span>
             </div>
             <div class="progress-bar">
-                <div class="seg-verified" style="width:${vPct}%"></div>
-                <div class="seg-auto" style="width:${aPct}%"></div>
-                <div class="seg-remaining" style="width:${rPct}%"></div>
+                ${barSegments(row.verified, row.auto, row.total)}
             </div>
             <div class="flex justify-between text-xs themed-text-muted mt-1">
                 <span>${row.verified} verifies</span>
                 <span>${row.auto} auto</span>
-                <span>${row.total - row.verified - row.auto} restants</span>
+                <span>${remaining} non transcrits</span>
             </div>
         </div>`;
     }
@@ -106,12 +112,7 @@ async function loadProgress() {
     document.getElementById('totalVerified').textContent = totalVerified.toLocaleString('fr-FR');
     document.getElementById('totalAuto').textContent = totalAuto.toLocaleString('fr-FR');
     document.getElementById('totalRemaining').textContent = totalRem.toLocaleString('fr-FR');
-
-    const bar = document.getElementById('totalBar');
-    const vP = (totalVerified / totalAll * 100).toFixed(1);
-    const aP = (totalAuto / totalAll * 100).toFixed(1);
-    const rP = (totalRem / totalAll * 100).toFixed(1);
-    bar.innerHTML = `<div class="seg-verified" style="width:${vP}%"></div><div class="seg-auto" style="width:${aP}%"></div><div class="seg-remaining" style="width:${rP}%"></div>`;
+    document.getElementById('totalBar').innerHTML = barSegments(totalVerified, totalAuto, totalAll);
 }
 
 loadProgress();
