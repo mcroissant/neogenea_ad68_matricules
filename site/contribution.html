@@ -8,6 +8,23 @@
 <link rel="stylesheet" href="css/site.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preload" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap"></noscript>
+<style>
+.action-btn {
+    padding: 14px 28px; border-radius: 12px; font-size: 18px; font-weight: 600;
+    cursor: pointer; border: 2px solid transparent; transition: all 0.15s;
+    font-family: var(--font-body);
+}
+.btn-ok { background: var(--success); color: #fff; }
+.btn-ok:hover { background: #14532d; }
+.btn-edit { background: var(--military); color: #fff; }
+.btn-edit:hover { background: var(--military-light); }
+.card-image { width: 100%; border-radius: 8px; }
+.edit-input {
+    width: 100%; padding: 10px 14px; border-radius: 8px; font-size: 16px;
+    background: var(--bg-primary); border: 1px solid var(--border); color: var(--text-primary);
+    font-family: var(--font-body);
+}
+</style>
 </head>
 <body class="min-h-screen">
 <nav class="themed-nav px-6 py-4" style="position:relative;">

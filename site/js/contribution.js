@@ -27,11 +27,13 @@ async function flush(force) {
   const batch = PENDING;
   PENDING = [];
   try {
-    await fetch(`${API}/curate/submit`, {
+    const r = await fetch(`${API}/curate/submit`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ session_id: SESSION_ID, decisions: batch }),
+      keepalive: true,
     });
+    if (!r.ok) throw new Error('submit failed: ' + r.status);
   } catch (e) {
     PENDING = batch.concat(PENDING);   // retry next flush
   }
