@@ -4,38 +4,109 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Recherche — Neogenea</title>
-<script src="https://cdn.tailwindcss.com"></script>
+<meta name="description" content="Recherchez un ancêtre soldat par nom parmi plus de 500 000 fiches matricules militaires françaises. Lien direct vers la fiche scannée.">
+<meta property="og:title" content="Recherche — Neogenea">
+<meta property="og:description" content="Recherchez un ancêtre soldat par nom parmi plus de 500 000 fiches matricules militaires françaises. Lien direct vers la fiche scannée.">
+<meta property="og:url" content="https://neogenea.fr/search.html">
+<meta property="og:image" content="https://neogenea.fr/img/fiche_exemple_opt.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/site.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/themes.css">
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap"></noscript>
 <style>
-.robot-tooltip {
-    display: none;
-    position: absolute;
-    bottom: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    background: #333;
-    color: #fff;
-    font-size: 11px;
-    padding: 4px 8px;
-    border-radius: 4px;
-    white-space: nowrap;
-    pointer-events: none;
+@keyframes spin { to { transform: rotate(360deg); } }
+.badge-tooltip {
+    display: none; position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%);
+    background: #333; color: #fff; font-size: 11px; padding: 4px 8px; border-radius: 4px;
+    white-space: nowrap; pointer-events: none; z-index: 5;
 }
-.robot-hint:hover .robot-tooltip { display: block; }
+.badge-hint:hover .badge-tooltip { display: block; }
+.badge-hint { display: inline-flex; padding: 4px; position: relative; cursor: help; flex-shrink: 0; }
+/* Origin line under each result name: bureau · département */
+.result-origin {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.03em;
+    color: var(--ink-ghost); text-transform: uppercase; margin-top: 2px;
+}
+.pagination { display: flex; gap: 8px; justify-content: center; align-items: center; margin-top: 24px; flex-wrap: wrap; }
+.pagination button {
+    padding: 6px 14px; border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg-card); color: var(--text-primary); cursor: pointer; font-size: 14px;
+}
+.pagination button.active { background: var(--accent); color: white; border-color: var(--accent); }
+.pagination button:hover:not(.active) { border-color: var(--accent); }
+.filters { display: flex; gap: 16px; align-items: flex-start; flex-wrap: wrap; margin-bottom: 16px; font-size: 14px; }
+.filter-label { display: block; color: var(--text-muted); font-size: 12px; letter-spacing: 0.03em; text-transform: uppercase; }
+.filter-check { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+.filter-check input { accent-color: var(--accent); }
+
+/* Multi-select dropdown (bureaux) */
+.ms { position: relative; display: inline-block; }
+.ms-trigger {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    width: 260px; max-width: 100%; padding: 9px 12px;
+    border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg-card); color: var(--text-primary);
+    font-family: var(--font-body); font-size: 14px; text-align: left; cursor: pointer;
+}
+.ms-trigger:hover { border-color: var(--accent); }
+.ms-trigger:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-subtle); }
+.ms-trigger .caret { flex-shrink: 0; color: var(--text-muted); transition: transform 0.15s; }
+.ms[data-open="1"] .ms-trigger .caret { transform: rotate(180deg); }
+.ms-panel {
+    position: absolute; z-index: 20; top: calc(100% + 6px); left: 0;
+    width: 300px; max-width: calc(100vw - 48px);
+    background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+    box-shadow: 0 10px 28px rgba(28, 25, 23, 0.16);
+}
+.ms-panel[hidden] { display: none; }
+.ms-actions {
+    display: flex; gap: 12px; padding: 10px 14px; border-bottom: 1px solid var(--border);
+}
+.ms-actions button {
+    padding: 0; border: 0; background: none; cursor: pointer;
+    color: var(--accent); font-family: var(--font-body); font-size: 12px;
+    letter-spacing: 0.03em; text-transform: uppercase;
+}
+.ms-actions button:hover { text-decoration: underline; }
+.ms-list { max-height: 320px; overflow-y: auto; padding: 6px 0; }
+.ms-group { padding: 8px 14px 2px; color: var(--text-muted); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; }
+.ms-opt { display: flex; align-items: center; gap: 8px; padding: 6px 14px; cursor: pointer; }
+.ms-opt:hover { background: var(--accent-subtle); }
+.ms-opt input { accent-color: var(--accent); }
+.year-input {
+    width: 70px; padding: 5px 8px; border: 1px solid var(--border); border-radius: 6px;
+    background: var(--bg-card); color: var(--text-primary); font-size: 14px; text-align: center;
+}
+.year-input:focus { outline: none; border-color: var(--accent); }
+
+/* Single-select (sort) */
+.select-wrap { position: relative; display: inline-block; max-width: 100%; }
+.select-wrap select {
+    appearance: none; -webkit-appearance: none;
+    padding: 9px 34px 9px 12px; min-width: 140px; max-width: 100%;
+    border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg-card); color: var(--text-primary);
+    font-family: var(--font-body); font-size: 14px; cursor: pointer;
+}
+.select-wrap select:hover { border-color: var(--accent); }
+.select-wrap select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-subtle); }
+.select-wrap .caret {
+    position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+    pointer-events: none; color: var(--text-muted);
+}
 </style>
 </head>
 <body class="min-h-screen">
 
-<nav class="themed-nav px-6 py-4">
-    <div class="max-w-6xl mx-auto flex items-center justify-between">
-        <a href="index.html" class="text-xl font-bold themed-accent">Neogenea</a>
-        <div class="flex items-center gap-6 text-sm">
-            <a href="search.html" class="themed-accent">Recherche</a>
-            <a href="progress.html" class="hover:opacity-80">Avancement</a>
-            <a href="methodology.html" class="hover:opacity-80">Méthodologie</a>
-            <a href="data.html" class="hover:opacity-80">Données</a>
+<nav class="themed-nav px-6 py-4" style="position:relative;">
+    <div class="max-w-5xl mx-auto flex items-center justify-between">
+        <a href="index.html" class="text-lg font-semibold" style="font-family: var(--font-display); letter-spacing: -0.02em;">Neogenea</a>
+        <input type="checkbox" id="navToggle" class="nav-toggle" hidden>
+        <label for="navToggle" class="nav-hamburger"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M2 4.75A.75.75 0 012.75 4h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 4.75zm0 5A.75.75 0 012.75 9h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 9.75zm0 5a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75a.75.75 0 01-.75-.75z" clip-rule="evenodd"/></svg></label>
+        <div class="nav-links text-sm">
+            <a href="search.html" class="hover:opacity-70">Recherche</a>
+            <a href="progress.html" class="hover:opacity-70">Avancement</a>
+            <a href="contribute.html" class="hover:opacity-70">Contribuer</a>
         </div>
     </div>
 </nav>
@@ -43,14 +114,63 @@
 <main class="max-w-4xl mx-auto px-6 py-12">
 
     <h1 class="text-3xl mb-2">Index des soldats</h1>
-    <p class="themed-text-muted mb-8">Recherchez par nom parmi les fiches matricules transcrites.</p>
+    <p class="themed-text-muted mb-6">
+        <span id="searchIndexCount">…</span> soldats indexés — <span id="bureauScope">12 bureaux de recrutement</span>, classes 1882–1925.
+    </p>
 
-    <div class="relative mb-8">
-        <input type="text" id="searchInput" placeholder="Saisissez un nom..."
-               class="w-full px-5 py-4 rounded-xl text-lg focus:outline-none focus:ring-2"
+    <div class="relative mb-6">
+        <input type="text" id="searchInput" placeholder="Rechercher par nom..."
+               class="w-full px-5 py-4 rounded-xl text-lg"
                style="background: var(--bg-card); border: 1px solid var(--border); color: var(--text-primary);"
                autocomplete="off">
-        <div class="absolute right-4 top-4 themed-text-muted" id="resultCount"></div>
+        <div class="absolute right-4 top-4 themed-text-muted pointer-events-none" id="resultCount"></div>
+        <svg id="searchSpinner" class="absolute right-4 top-5 pointer-events-none hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="animation: spin 0.8s linear infinite; color: var(--ink-ghost);">
+            <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
+        </svg>
+    </div>
+
+    <div class="filters">
+        <div>
+            <span class="filter-label">Bureaux</span>
+            <div class="ms mt-1" id="bureauFilter" data-open="0">
+                <button type="button" class="ms-trigger" id="bureauTrigger"
+                        aria-expanded="false" aria-controls="bureauPanel" onclick="toggleBureauPanel()">
+                    <span id="bureauTriggerLabel">Tous les bureaux</span>
+                    <svg class="caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                </button>
+                <div class="ms-panel" id="bureauPanel" role="group" aria-label="Filtrer par bureau" hidden>
+                    <div class="ms-actions">
+                        <button type="button" onclick="setAllBureaux(true)">Tout cocher</button>
+                        <button type="button" onclick="setAllBureaux(false)">Tout décocher</button>
+                    </div>
+                    <div class="ms-list" id="bureauList"></div>
+                </div>
+            </div>
+        </div>
+        <div style="border-left: 1px solid var(--border); padding-left: 16px;">
+            <span class="filter-label">Classes</span>
+            <div class="flex gap-2 items-center mt-1">
+                <input type="text" id="yearMin" class="year-input" placeholder="1882" maxlength="4" oninput="onFilterChange()">
+                <span class="themed-text-muted">—</span>
+                <input type="text" id="yearMax" class="year-input" placeholder="1925" maxlength="4" oninput="onFilterChange()">
+            </div>
+        </div>
+        <div style="border-left: 1px solid var(--border); padding-left: 16px;">
+            <label class="filter-label" for="sortSelect">Trier par</label>
+            <div class="select-wrap mt-1">
+                <select id="sortSelect" onchange="onSortChange()">
+                    <option value="relevance">Pertinence</option>
+                    <option value="name">Nom</option>
+                    <option value="year">Classe</option>
+                </select>
+                <svg class="caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </div>
+        </div>
+    </div>
+
+    <div id="emptyState" class="text-center py-12 themed-text-muted">
+        <p class="text-lg">Entrez un nom pour lancer la recherche.</p>
+        <p class="text-sm mt-2">Vous pouvez aussi filtrer par bureau ou classe.</p>
     </div>
 
     <div id="results" class="space-y-3"></div>
@@ -60,87 +180,232 @@
         <p class="text-sm mt-2">Essayez une orthographe différente ou un nom partiel.</p>
     </div>
 
-    <div id="initial" class="text-center py-12 themed-text-muted">
-        <p class="text-lg">Saisissez au moins 2 caractères pour lancer la recherche.</p>
-        <p class="text-sm mt-2"><span id="searchIndexCount">…</span> soldats indexés — Mulhouse, classes 1893–1921.</p>
+    <div id="searchError" class="hidden text-center py-12" style="color: var(--stamp);">
+        <p class="text-lg">Erreur de connexion.</p>
+        <p class="text-sm mt-2 themed-text-muted">Veuillez réessayer dans quelques instants.</p>
     </div>
+
+    <div id="pagination" class="pagination"></div>
 
 </main>
 
+<footer class="px-6 py-10 text-center text-xs" style="color: var(--ink-ghost); border-top: 1px solid var(--rule);">
+    Neogenea, 2026<br>
+    <a href="mentions-legales.html" class="hover:opacity-70" style="color: var(--ink-ghost);">Mentions légales</a> · <a href="confidentialite.html" class="hover:opacity-70" style="color: var(--ink-ghost);">Confidentialité</a> · <a href="mailto:geneaneo@gmail.com" class="hover:opacity-70" style="color: var(--military);">geneaneo@gmail.com</a>
+</footer>
 
-<script src="js/theme.js"></script>
 <script>
-let INDEX = [];
+const API = 'https://z7ytu3wp78.execute-api.eu-central-1.amazonaws.com/search';
+let PAGE = 0;
+let TOTAL = 0;
+let TOTAL_PAGES = 0;
+let CURRENT_QUERY = '';
+let SEARCH_TIMER = null;
+let FILTER_TIMER = null;
+let SORT_OVERRIDDEN = false; // becomes true once the user manually changes the sort select
+const PER_PAGE = 50;
 
-function normalize(s) {
-    return s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().replace(/[-,]/g, ' ').trim();
+// Bureaux grouped by département — order drives the dropdown.
+const BUREAU_GROUPS = [
+    { dept: 'Haut-Rhin (68)',             bureaux: [['mulhouse', 'Mulhouse'], ['colmar', 'Colmar']] },
+    { dept: 'Territoire de Belfort (90)', bureaux: [['belfort', 'Belfort']] },
+    { dept: 'Doubs (25)',                 bureaux: [['besancon', 'Besançon']] },
+    { dept: 'Jura (39)',                  bureaux: [['jura', 'Lons-le-Saunier']] },
+    { dept: 'Haute-Saône (70)',           bureaux: [['vesoul', 'Vesoul']] },
+    { dept: 'Meurthe-et-Moselle (54)',    bureaux: [['nancy', 'Nancy'], ['toul', 'Toul']] },
+    { dept: 'Meuse (55)',                 bureaux: [['bar-le-duc', 'Bar-le-Duc']] },
+    { dept: 'Moselle (57)',               bureaux: [['metz', 'Metz'], ['thionville', 'Thionville'],
+                                                    ['sarreguemines', 'Sarreguemines'], ['sarrebourg', 'Sarrebourg']] },
+    { dept: 'Vosges (88)',                bureaux: [['epinal', 'Épinal'], ['neufchateau', 'Neufchâteau']] },
+];
+const ALL_BUREAUX = BUREAU_GROUPS.flatMap(g => g.bureaux);
+const SELECTED = new Set(ALL_BUREAUX.map(([id]) => id));
+// bureau id -> { label, dept }, for the origin line on each result.
+const BUREAU_META = Object.fromEntries(
+    BUREAU_GROUPS.flatMap(g => g.bureaux.map(([id, label]) => [id, { label, dept: g.dept }]))
+);
+
+async function init() {
+    buildBureauDropdown();
+    const resp = await fetch('data/stats.json');
+    const stats = await resp.json();
+    document.getElementById('searchIndexCount').textContent = stats.soldiers.toLocaleString('fr-FR');
+    document.getElementById('resultCount').textContent = stats.soldiers.toLocaleString('fr-FR') + ' soldats';
 }
 
-async function loadIndex() {
-    const resp = await fetch('data/index.json');
-    INDEX = await resp.json();
-    const el = document.getElementById('searchIndexCount');
-    if (el) el.textContent = INDEX.length.toLocaleString('fr-FR');
+function buildBureauDropdown() {
+    // Counts derive from BUREAU_GROUPS, so adding a bureau updates the prose too.
+    document.getElementById('bureauScope').textContent =
+        `${ALL_BUREAUX.length} bureaux de recrutement dans ${BUREAU_GROUPS.length} départements`;
+    document.getElementById('bureauList').innerHTML = BUREAU_GROUPS.map(g =>
+        `<div class="ms-group">${g.dept}</div>` +
+        g.bureaux.map(([id, label]) =>
+            `<label class="ms-opt"><input type="checkbox" value="${id}" checked
+                onchange="onBureauToggle()"> ${label}</label>`
+        ).join('')
+    ).join('');
+    updateBureauLabel();
+}
+
+function toggleBureauPanel(force) {
+    const ms = document.getElementById('bureauFilter');
+    const open = force !== undefined ? force : ms.dataset.open !== '1';
+    ms.dataset.open = open ? '1' : '0';
+    document.getElementById('bureauPanel').hidden = !open;
+    document.getElementById('bureauTrigger').setAttribute('aria-expanded', String(open));
+}
+
+function setAllBureaux(checked) {
+    document.querySelectorAll('#bureauList input').forEach(cb => { cb.checked = checked; });
+    onBureauToggle();
+}
+
+function onBureauToggle() {
+    SELECTED.clear();
+    document.querySelectorAll('#bureauList input:checked').forEach(cb => SELECTED.add(cb.value));
+    updateBureauLabel();
+    onFilterChange();
+}
+
+function updateBureauLabel() {
+    const n = SELECTED.size;
+    let text;
+    if (n === ALL_BUREAUX.length) text = 'Tous les bureaux';
+    else if (n === 0) text = 'Aucun bureau';
+    else if (n <= 2) text = ALL_BUREAUX.filter(([id]) => SELECTED.has(id)).map(([, l]) => l).join(', ');
+    else text = `${n} bureaux`;
+    document.getElementById('bureauTriggerLabel').textContent = text;
+}
+
+// Close the panel on outside click or Escape.
+document.addEventListener('click', e => {
+    if (!e.target.closest('#bureauFilter')) toggleBureauPanel(false);
+});
+document.addEventListener('keydown', e => {
+    if (e.key === 'Escape' && document.getElementById('bureauFilter').dataset.open === '1') {
+        toggleBureauPanel(false);
+        document.getElementById('bureauTrigger').focus();
+    }
+});
+
+// Debounced so ticking several bureaux in a row fires one request, not one each.
+function onFilterChange() {
+    clearTimeout(FILTER_TIMER);
+    FILTER_TIMER = setTimeout(() => fetchResults(0), 250);
+}
+
+// Sorting is a single deliberate choice — no need to debounce it.
+function onSortChange() {
+    SORT_OVERRIDDEN = true;
+    fetchResults(0);
 }
 
 function search(query) {
-    if (query.length < 2) return null;
-    const q = normalize(query);
-    return INDEX.filter(r =>
-        normalize(r.last_name).includes(q) ||
-        normalize(r.first_name).includes(q) ||
-        normalize(r.last_name + ' ' + r.first_name).includes(q)
-    ).slice(0, 50);
+    CURRENT_QUERY = query;
+    // Default sort follows the query unless the user has manually picked one this session.
+    if (!SORT_OVERRIDDEN) {
+        document.getElementById('sortSelect').value = (query && query.length >= 2) ? 'relevance' : 'name';
+    }
+    fetchResults(0);
+}
+
+function getFilters() {
+    const bureaux = ALL_BUREAUX.filter(([id]) => SELECTED.has(id)).map(([id]) => id);
+    const yearMin = document.getElementById('yearMin').value.trim();
+    const yearMax = document.getElementById('yearMax').value.trim();
+    return { bureaux, yearMin, yearMax };
+}
+
+async function fetchResults(page) {
+    PAGE = page;
+    document.getElementById('emptyState').classList.add('hidden');
+    document.getElementById('searchError').classList.add('hidden');
+    const filters = getFilters();
+
+    // No bureau ticked: nothing can match, so say so instead of querying.
+    if (filters.bureaux.length === 0) {
+        document.getElementById('results').innerHTML = '';
+        document.getElementById('pagination').innerHTML = '';
+        document.getElementById('noResults').classList.remove('hidden');
+        document.getElementById('resultCount').textContent = '0 résultats';
+        return;
+    }
+    document.getElementById('noResults').classList.add('hidden');
+
+    document.getElementById('searchSpinner').classList.remove('hidden');
+    document.getElementById('resultCount').classList.add('hidden');
+    const params = new URLSearchParams({page: page});
+    if (CURRENT_QUERY && CURRENT_QUERY.length >= 2) {
+        params.set('q', CURRENT_QUERY);
+    }
+    if (filters.bureaux.length < ALL_BUREAUX.length) {
+        params.set('bureau', filters.bureaux.join(','));
+    }
+    params.set('sort', document.getElementById('sortSelect').value);
+    if (filters.yearMin) params.set('year_min', filters.yearMin);
+    if (filters.yearMax) params.set('year_max', filters.yearMax);
+
+    try {
+        const resp = await fetch(`${API}?${params}`);
+        const data = await resp.json();
+        TOTAL = data.total;
+        TOTAL_PAGES = data.pages;
+        renderResults(data.results);
+        renderPagination();
+    } catch (e) {
+        console.error('Search failed:', e);
+        document.getElementById('searchError').classList.remove('hidden');
+    } finally {
+        document.getElementById('searchSpinner').classList.add('hidden');
+        document.getElementById('resultCount').classList.remove('hidden');
+    }
 }
 
 function renderResults(results) {
     const container = document.getElementById('results');
     const noResults = document.getElementById('noResults');
-    const initial = document.getElementById('initial');
     const count = document.getElementById('resultCount');
 
-    if (results === null) {
-        container.innerHTML = '';
-        noResults.classList.add('hidden');
-        initial.classList.remove('hidden');
-        count.textContent = '';
-        return;
-    }
-
-    initial.classList.add('hidden');
-
-    if (results.length === 0) {
+    if (results.length === 0 && PAGE === 0) {
         container.innerHTML = '';
         noResults.classList.remove('hidden');
         count.textContent = '0 résultats';
+        document.getElementById('pagination').innerHTML = '';
         return;
     }
 
     noResults.classList.add('hidden');
-    count.textContent = results.length + (results.length === 50 ? '+' : '') + ' résultats';
+    count.textContent = TOTAL.toLocaleString('fr-FR') + ' résultats';
 
     container.innerHTML = results.map(r => {
-        const viewerUrl = r.viewer_url || (r.ark_name
-            ? 'https://archives68.alsace.eu/ark:/46858/' + r.ark_name
-            : '');
+        const viewerUrl = r.viewer_url || '';
         const lastName = r.last_name.toUpperCase();
         const firstName = r.first_name.split(' ').map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase()).join(' ');
-        const robotIcon = r.verified === false ? `<span class="robot-hint" style="opacity:0.4;display:inline-flex;padding:4px;position:relative;cursor:help">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="3"/><line x1="12" y1="8" x2="12" y2="11"/><circle cx="8" cy="16" r="1.5"/><circle cx="16" cy="16" r="1.5"/></svg>
-            <span class="robot-tooltip">Transcription automatique</span>
-            </span>` : '';
+        const isLowConf = !r.verified && (r.confidence || 0) < 0.95;
+        const statusIcon = r.verified
+            ? `<span class="badge-hint" style="color: var(--success);">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 14.5 9.5"/></svg>
+                <span class="badge-tooltip">Transcription vérifiée</span>
+               </span>`
+            : `<span class="badge-hint" style="opacity:${isLowConf ? '0.25' : '0.4'}">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="${isLowConf ? '#c44' : 'currentColor'}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="3"/><line x1="12" y1="8" x2="12" y2="11"/><circle cx="8" cy="16" r="1.5"/><circle cx="16" cy="16" r="1.5"/></svg>
+                <span class="badge-tooltip">${isLowConf ? 'Transcription incertaine' : 'Transcription automatique'}</span>
+               </span>`;
+        const meta = BUREAU_META[r.bureau];
+        const origin = meta ? `${meta.label} · ${meta.dept}` : (r.bureau || '');
         return `
-        <div class="themed-card rounded-lg p-4 flex items-center justify-between">
-            <div class="flex items-center gap-2">
-                ${robotIcon}
-                <span>
+        <div class="themed-card rounded-lg p-4 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2" style="min-width:0;">
+                ${statusIcon}
+                <span style="min-width:0;">
                     <span class="font-semibold text-lg">${lastName}</span>,
                     <span class="themed-text-secondary">${firstName}</span>
+                    ${origin ? `<span class="result-origin block">${origin}</span>` : ''}
                 </span>
             </div>
             <div class="flex items-center gap-4">
-                <div class="text-right text-sm themed-text-muted">
-                    classe ${r.class_year}
+                <div class="text-right text-sm themed-text-muted" style="white-space:nowrap;">
+                    classe ${r.class_year || ''}
                 </div>
                 ${viewerUrl ? `<a href="${viewerUrl}" target="_blank" rel="noopener"
                     class="themed-accent hover:opacity-70" title="Voir la fiche originale">
@@ -151,10 +416,42 @@ function renderResults(results) {
     }).join('');
 }
 
-document.getElementById('searchInput').addEventListener('input', e => { renderResults(search(e.target.value)); });
+function renderPagination() {
+    const pag = document.getElementById('pagination');
+    if (TOTAL_PAGES <= 1) { pag.innerHTML = ''; return; }
 
-loadIndex();
+    let html = '';
+    if (PAGE > 0) html += `<button onclick="goPage(${PAGE-1})">← Précédent</button>`;
+
+    const maxButtons = 7;
+    let startPage = Math.max(0, PAGE - 3);
+    let endPage = Math.min(TOTAL_PAGES, startPage + maxButtons);
+    if (endPage - startPage < maxButtons) startPage = Math.max(0, endPage - maxButtons);
+
+    if (startPage > 0) html += `<button onclick="goPage(0)">1</button><span class="themed-text-muted">…</span>`;
+    for (let i = startPage; i < endPage; i++) {
+        html += `<button class="${i === PAGE ? 'active' : ''}" onclick="goPage(${i})">${i+1}</button>`;
+    }
+    if (endPage < TOTAL_PAGES) html += `<span class="themed-text-muted">…</span><button onclick="goPage(${TOTAL_PAGES-1})">${TOTAL_PAGES}</button>`;
+
+    if (PAGE < TOTAL_PAGES - 1) html += `<button onclick="goPage(${PAGE+1})">Suivant →</button>`;
+    pag.innerHTML = html;
+}
+
+function goPage(p) {
+    fetchResults(p);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+document.getElementById('searchInput').addEventListener('input', e => {
+    clearTimeout(SEARCH_TIMER);
+    SEARCH_TIMER = setTimeout(() => search(e.target.value), 250);
+});
+
+init();
 </script>
 
+<script data-goatcounter="https://neogenea.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
