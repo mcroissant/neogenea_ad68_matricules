@@ -3,152 +3,241 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Neogenea — Retrouvez vos ancêtres soldats d'Alsace</title>
-<script src="https://cdn.tailwindcss.com"></script>
+<meta name="description" content="Plus de 500 000 fiches matricules militaires françaises, lues par IA et recherchables par nom, avec lien direct vers la fiche scannée. Projet libre et gratuit.">
+<meta property="og:title" content="Neogenea — Fiches matricules militaires recherchables par nom">
+<meta property="og:description" content="Retrouvez vos ancêtres soldats : fiches matricules militaires françaises, lues par IA, recherchables par nom, avec lien direct vers l'image scannée. Libre et gratuit.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://neogenea.fr">
+<meta property="og:image" content="https://neogenea.fr/img/fiche_exemple_opt.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Neogenea — Fiches matricules militaires recherchables par nom</title>
+<link rel="stylesheet" href="css/site.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/themes.css">
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap"></noscript>
+<style>
+.hero-number { font-family: var(--font-display); font-weight: 900; font-size: clamp(4rem, 10vw, 8rem); line-height: 1; letter-spacing: -0.03em; color: var(--military); }
+.stat-block { border-left: 3px solid var(--rule); padding-left: 16px; }
+.stat-value { font-family: var(--font-mono); font-size: 1.5rem; font-weight: 400; color: var(--ink); }
+.stat-label { font-size: 13px; color: var(--ink-ghost); letter-spacing: 0.04em; text-transform: uppercase; }
+.step-marker { font-family: var(--font-mono); font-size: 12px; color: var(--ink-ghost); letter-spacing: 0.05em; text-transform: uppercase; }
+.divider { height: 1px; background: var(--rule); }
+.fiche-caption { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.03em; color: var(--ink-ghost); text-transform: uppercase; }
+</style>
 </head>
 <body>
 
-<nav class="themed-nav px-6 py-4">
-    <div class="max-w-6xl mx-auto flex items-center justify-between">
-        <a href="index.html" class="text-xl font-bold themed-accent">Neogenea</a>
-        <div class="flex items-center gap-6 text-sm">
-            <a href="search.html" class="hover:opacity-80">Recherche</a>
-            <a href="progress.html" class="hover:opacity-80">Avancement</a>
-            <a href="methodology.html" class="hover:opacity-80">Méthodologie</a>
-            <a href="data.html" class="hover:opacity-80">Données</a>
+<nav class="themed-nav px-6 py-4" style="position:relative;">
+    <div class="max-w-5xl mx-auto flex items-center justify-between">
+        <a href="index.html" class="text-lg font-semibold" style="font-family: var(--font-display); letter-spacing: -0.02em;">Neogenea</a>
+        <input type="checkbox" id="navToggle" class="nav-toggle" hidden>
+        <label for="navToggle" class="nav-hamburger"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M2 4.75A.75.75 0 012.75 4h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 4.75zm0 5A.75.75 0 012.75 9h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 9.75zm0 5a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75a.75.75 0 01-.75-.75z" clip-rule="evenodd"/></svg></label>
+        <div class="nav-links text-sm">
+            <a href="search.html" class="hover:opacity-70">Recherche</a>
+            <a href="progress.html" class="hover:opacity-70">Avancement</a>
+            <a href="contribute.html" class="hover:opacity-70">Contribuer</a>
         </div>
     </div>
 </nav>
 
-<main class="max-w-6xl mx-auto px-6">
+<main class="max-w-5xl mx-auto px-6">
 
-    <section class="py-20 text-center">
-        <h1 class="text-5xl md:text-6xl mb-6">57 000 histoires de soldats<br>à redécouvrir</h1>
-        <p class="text-xl themed-text-muted max-w-2xl mx-auto mb-8">
-            Des milliers de fiches matricules militaires d'Alsace, manuscrites il y a plus d'un siècle,
-            deviennent enfin recherchables par nom. Retrouvez la trace de vos ancêtres.
+    <!-- Hero -->
+    <section class="py-20 md:py-28">
+        <div class="hero-number" id="heroCount">...</div>
+        <h1 class="text-3xl md:text-4xl mt-4 mb-6" style="max-width: 520px;">fiches matricules militaires de France, lues par l'IA</h1>
+        <p class="text-lg max-w-lg mb-10" style="color: var(--ink-faded); line-height: 1.7;">
+            Les registres manuscrits des soldats français, classes 1882 à 1925,
+            sont désormais accessibles par une simple recherche par nom.
         </p>
-        <div class="flex gap-4 justify-center flex-wrap">
-            <a href="search.html" class="themed-btn px-6 py-3 rounded-lg font-semibold">
+        <div class="flex gap-3 flex-wrap">
+            <a href="search.html" class="themed-btn px-5 py-3 rounded-md text-sm">
                 Rechercher un soldat
             </a>
-            <a href="https://github.com/mcroissant/neogenea_ad68_matricules" class="themed-btn-outline px-6 py-3 rounded-lg">
-                Rejoindre le projet
+            <a href="contribute.html" class="themed-btn-outline px-5 py-3 rounded-md text-sm">
+                Aider le projet
             </a>
         </div>
-        <a href="methodology.html" class="inline-block mt-4 text-sm themed-text-muted hover:opacity-80">
-            Comment ça marche →
-        </a>
     </section>
 
-    <section class="grid grid-cols-2 md:grid-cols-4 gap-4 py-12">
-        <div class="themed-card rounded-xl p-6 text-center">
-            <div class="text-3xl font-bold themed-accent" id="totalCount">...</div>
-            <div class="text-sm themed-text-muted mt-1">Fiches dans l'archive</div>
+    <div class="divider"></div>
+
+    <!-- Stats -->
+    <section class="grid grid-cols-2 md:grid-cols-4 gap-6 py-12">
+        <div class="stat-block">
+            <div class="stat-value" id="totalCount">...</div>
+            <div class="stat-label">Pages d'archive</div>
         </div>
-        <div class="themed-card rounded-xl p-6 text-center">
-            <div class="text-3xl font-bold themed-accent" id="indexedCount">...</div>
-            <div class="text-sm themed-text-muted mt-1">Soldats indexes</div>
+        <div class="stat-block">
+            <div class="stat-value" id="indexedCount">...</div>
+            <div class="stat-label">Soldats indexés</div>
         </div>
-        <div class="themed-card rounded-xl p-6 text-center">
-            <div class="text-3xl font-bold themed-accent">1893–1921</div>
-            <div class="text-sm themed-text-muted mt-1">Classes couvertes</div>
+        <div class="stat-block">
+            <div class="stat-value" id="classSpan">1882–1925</div>
+            <div class="stat-label">Classes couvertes</div>
         </div>
-        <div class="themed-card rounded-xl p-6 text-center">
-            <div class="text-3xl font-bold themed-accent">Mulhouse</div>
-            <div class="text-sm themed-text-muted mt-1">Bureau de recrutement</div>
+        <div class="stat-block">
+            <div class="stat-value" id="deptCount">9</div>
+            <div class="stat-label">Départements — <span id="deptList">25 · 39 · 54 · 55 · 57 · 68 · 70 · 88 · 90</span></div>
         </div>
     </section>
 
+    <div class="divider"></div>
+
+    <!-- Coverage map -->
     <section class="py-16">
-        <h2 class="text-3xl mb-6">Qu'est-ce qu'une fiche matricule ?</h2>
-        <div class="grid md:grid-cols-2 gap-8 items-center">
-            <div class="themed-text-secondary space-y-4">
-                <p>
-                    Les fiches matricules sont des registres individuels établis pour chaque conscrit français
-                    à partir de 1867. Chaque fiche contient le nom du soldat, ses détails de naissance,
-                    son signalement physique et l'intégralité de son parcours militaire.
-                </p>
-                <p>
-                    Pour les généalogistes, ces fiches sont des mines d'or — souvent le document officiel
-                    le plus détaillé sur la vie d'un ancêtre. Mais avec des dizaines de milliers de fiches
-                    manuscrites par archive, trouver une personne précise exige de connaître son numéro
-                    matricule ou de feuilleter les index des classes potentielles d'un ancêtre.
-                </p>
-                <p>
-                    <strong class="themed-accent">Notre objectif :</strong> rendre chaque fiche recherchable par nom,
-                    en utilisant l'IA pour lire automatiquement l'écriture manuscrite.
-                </p>
+        <p class="step-marker mb-3">Couverture</p>
+        <h2 class="text-3xl mb-8">Départements couverts</h2>
+        <div class="grid md:grid-cols-2 gap-10 items-center">
+            <div>
+                <object data="img/france_map.svg?v=ch-ds-18d" type="image/svg+xml" style="width:100%;max-width:400px;"></object>
             </div>
-            <div class="themed-card rounded-xl p-4">
-                <img src="https://archives68.alsace.eu/images/98e197cb-c14f-45c9-aad2-3edee442a2e7_img-notice.jpg"
-                     alt="Exemple de fiche matricule" class="rounded-lg w-full">
-                <p class="text-sm themed-text-muted mt-2 text-center">
-                    Fiche matricule — Bureau de Mulhouse, classe 1893
+            <div class="space-y-4">
+                <div class="flex items-center gap-3">
+                    <span style="width:16px;height:16px;border-radius:3px;background:#1e3a5f;display:inline-block;"></span>
+                    <span><strong>Indexé par Neogenea</strong></span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span style="width:16px;height:16px;border-radius:3px;background:rgba(30,58,95,0.3);display:inline-block;border:1px solid #1e3a5f;"></span>
+                    <span><strong>Prochaine cible</strong></span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span style="width:16px;height:16px;border-radius:3px;background:rgba(214,211,209,0.45);display:inline-block;border:1.5px dashed #8c857c;"></span>
+                    <span><strong>Non numérisée</strong></span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span style="width:16px;height:16px;border-radius:3px;background:#d6d3d1;display:inline-block;"></span>
+                    <span style="color:var(--ink-ghost);">Non couvert</span>
+                </div>
+                <p class="text-sm mt-6" style="color: var(--ink-faded);">
+                    Le pipeline est reproductible : un nouveau département peut être indexé
+                    en quelques jours dès que les archives sont numérisées.
                 </p>
             </div>
         </div>
     </section>
 
+    <div class="divider"></div>
+
+    <!-- What is a fiche -->
     <section class="py-16">
-        <h2 class="text-3xl mb-8">Du registre manuscrit à l'index recherchable</h2>
-        <div class="grid md:grid-cols-3 gap-6">
-            <div class="themed-card rounded-xl p-6">
-                <div class="text-4xl mb-4 themed-accent">1</div>
-                <h3 class="text-xl mb-2">Les registres</h3>
-                <p class="themed-text-muted">
-                    Des dizaines de milliers de fiches manuscrites conservées aux Archives du Haut-Rhin.
-                    Chaque fiche raconte l'histoire d'un homme : son identité, son parcours, sa vie militaire.
+        <div class="md:flex gap-12 items-stretch">
+            <div class="md:w-1/2">
+                <p class="step-marker mb-3">Les sources</p>
+                <h2 class="text-3xl mb-6">La fiche matricule</h2>
+                <div class="space-y-4" style="color: var(--ink-faded);">
+                    <p>
+                        Chaque conscrit français possède un registre individuel établi à partir de 1867 :
+                        nom, lieu de naissance, signalement physique, parcours militaire complet.
+                    </p>
+                    <p>
+                        Pour les généalogistes, c'est souvent le document officiel le plus riche sur un ancêtre.
+                        Mais retrouver une fiche parmi des dizaines de milliers exige de connaître
+                        la classe de recrutement — une information rarement disponible.
+                    </p>
+                    <p style="color: var(--ink);">
+                        <strong>Neogenea rend chaque fiche recherchable par nom</strong>, en utilisant un modèle
+                        de reconnaissance d'écriture entraîné sur ces registres.
+                    </p>
+                </div>
+            </div>
+            <div class="md:w-1/2 mt-8 md:mt-0 flex flex-col justify-center">
+                <div class="themed-card rounded-lg overflow-hidden" style="max-height: 280px;">
+                    <img src="img/fiche_exemple_opt.jpg" loading="lazy"
+                         alt="Exemple de fiche matricule" class="w-full h-full object-cover object-top">
+                </div>
+                <p class="fiche-caption mt-3">Bureau de Mulhouse — Classe 1893</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- How it works -->
+    <section class="py-16">
+        <p class="step-marker mb-3">La méthode</p>
+        <h2 class="text-3xl mb-10">Du registre manuscrit à l'index</h2>
+        <div class="grid md:grid-cols-3 gap-8">
+            <div>
+                <p class="step-marker mb-2">Numérisation</p>
+                <p style="color: var(--ink-faded);">
+                    Les Archives départementales ont numérisé l'intégralité de leurs registres :
+                    <span id="methodPages">…</span> pages accessibles en ligne, mais sans index nominatif.
                 </p>
             </div>
-            <div class="themed-card rounded-xl p-6">
-                <div class="text-4xl mb-4 themed-accent">2</div>
-                <h3 class="text-xl mb-2">La lecture automatique</h3>
-                <p class="themed-text-muted">
-                    Une intelligence artificielle entraînée à lire l'écriture du XIXe siècle
-                    déchiffre chaque fiche et en extrait le nom, le prénom et le numéro matricule.
+            <div>
+                <p class="step-marker mb-2">Lecture IA</p>
+                <p style="color: var(--ink-faded);">
+                    Un modèle de vision entraîné sur plusieurs milliers d'exemples annotés
+                    déchiffre chaque fiche et en extrait le nom et le prénom.
                 </p>
             </div>
-            <div class="themed-card rounded-xl p-6">
-                <div class="text-4xl mb-4 themed-accent">3</div>
-                <h3 class="text-xl mb-2">La vérification humaine</h3>
-                <p class="themed-text-muted">
-                    Des passionnés de généalogie vérifient et corrigent les lectures.
-                    Ensemble, nous rendons ces archives accessibles à tous.
+            <div>
+                <p class="step-marker mb-2">Vérification</p>
+                <p style="color: var(--ink-faded);">
+                    Des bénévoles vérifient et corrigent les lectures.
+                    Chaque correction améliore le modèle pour les suivantes.
                 </p>
             </div>
         </div>
     </section>
 
-    <section class="py-16 text-center">
-        <h2 class="text-3xl mb-4">Participez à l'aventure</h2>
-        <p class="themed-text-muted max-w-xl mx-auto mb-8">
-            Savez-vous lire l'écriture manuscrite ancienne ? Aidez-nous à rendre ces archives accessibles.
-            Chaque vérification est un pas de plus vers un index complet des soldats de Mulhouse.
-        </p>
-        <a href="https://github.com/mcroissant/neogenea_ad68_matricules" class="themed-btn px-6 py-3 rounded-lg font-semibold">
-            Rejoindre le projet
-        </a>
+    <div class="divider"></div>
+
+    <!-- CTA -->
+    <section class="py-16">
+        <div class="md:flex items-center justify-between">
+            <div>
+                <h2 class="text-2xl mb-2">Vérifiez quelques fiches</h2>
+                <p style="color: var(--ink-faded); max-width: 400px;">
+                    Savez-vous lire l'écriture ancienne ? 10 minutes suffisent
+                    pour valider une dizaine de transcriptions.
+                </p>
+            </div>
+            <div class="mt-6 md:mt-0">
+                <a href="contribute.html" class="themed-btn px-6 py-3 rounded-md text-sm inline-block">
+                    Contribuer
+                </a>
+            </div>
+        </div>
     </section>
 
 </main>
 
-<footer class="themed-border border-t px-6 py-8 text-center themed-text-muted text-sm">
-    Neogenea — Matthieu Croissant, 2026. Projet de recherche, non affilié à un service d'archives.
+<footer class="px-6 py-10 text-center text-xs" style="color: var(--ink-ghost); border-top: 1px solid var(--rule);">
+    Neogenea, 2026<br>
+    Projet de recherche indépendant.<br>
+    <a href="mentions-legales.html" class="hover:opacity-70" style="color: var(--ink-ghost);">Mentions légales</a> · <a href="confidentialite.html" class="hover:opacity-70" style="color: var(--ink-ghost);">Confidentialité</a> · <a href="mailto:geneaneo@gmail.com" class="hover:opacity-70" style="color: var(--military);">geneaneo@gmail.com</a>
 </footer>
 
-<script src="js/theme.js"></script>
 <script>
-fetch('data/index.json').then(r => r.json()).then(data => {
-    document.getElementById('indexedCount').textContent = data.length.toLocaleString('fr-FR');
-});
-fetch('data/progress.json').then(r => r.json()).then(data => {
-    const total = data.years.reduce((s, y) => s + y.total, 0);
-    document.getElementById('totalCount').textContent = total.toLocaleString('fr-FR');
-});
+function renderStats(s){
+    document.getElementById('indexedCount').textContent=s.soldiers.toLocaleString('fr-FR');
+    document.getElementById('totalCount').textContent=s.pages.toLocaleString('fr-FR');
+    document.getElementById('heroCount').textContent=s.pages.toLocaleString('fr-FR');
+    document.getElementById('methodPages').textContent=s.pages.toLocaleString('fr-FR');
+}
+function renderMeta(m){
+    const s=m.stats||{};
+    if(s.soldiers&&s.pages) renderStats(s);
+    const depts=(m.departments||[]).filter(d=>d.count>0);
+    if(depts.length){
+        document.getElementById('deptCount').textContent=depts.length;
+        document.getElementById('deptList').textContent=
+            depts.map(d=>d.code).sort((a,b)=>a.localeCompare(b)).join(' · ');
+    }
+    if(s.year_min&&s.year_max)
+        document.getElementById('classSpan').textContent=`${s.year_min}–${s.year_max}`;
+}
+// Coverage + counts come from GET /meta (Postgres), so publishing a new bureau
+// updates this page with no edit here. The hardcoded call below paints last
+// known-good numbers first, so a cold VPC Lambda or a DB blip never leaves the
+// hero showing "..." — /meta overwrites them a moment later.
+renderStats({soldiers:1996850,pages:2722879});
+fetch('https://z7ytu3wp78.execute-api.eu-central-1.amazonaws.com/meta')
+    .then(r=>r.json()).then(renderMeta).catch(()=>{});
 </script>
+
+<script data-goatcounter="https://neogenea.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
