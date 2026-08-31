@@ -28,12 +28,18 @@
 </head>
 <body class="min-h-screen">
 <nav class="themed-nav px-6 py-4" style="position:relative;">
-  <div class="max-w-5xl mx-auto flex items-center justify-between">
-    <a href="index.html" class="text-lg font-semibold" style="font-family: var(--font-display); letter-spacing: -0.02em;">Neogenea</a>
-    <div class="text-sm"><a href="index.html" class="hover:opacity-70">Accueil</a></div>
-  </div>
+    <div class="max-w-5xl mx-auto flex items-center justify-between">
+        <a href="index.html" class="text-lg font-semibold" style="font-family: var(--font-display); letter-spacing: -0.02em;">Neogenea</a>
+        <input type="checkbox" id="navToggle" class="nav-toggle" hidden>
+        <label for="navToggle" class="nav-hamburger"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M2 4.75A.75.75 0 012.75 4h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 4.75zm0 5A.75.75 0 012.75 9h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 9.75zm0 5a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75a.75.75 0 01-.75-.75z" clip-rule="evenodd"/></svg></label>
+        <div class="nav-links text-sm">
+            <a href="search.html" class="hover:opacity-70">Recherche</a>
+            <a href="progress.html" class="hover:opacity-70">Avancement</a>
+            <a href="contribution.html" class="hover:opacity-70">Contribuer</a>
+        </div>
+    </div>
 </nav>
-<main class="max-w-xl mx-auto px-4 py-8">
+<main class="max-w-5xl mx-auto px-4 py-8">
   <h1 style="font-family:var(--font-display);font-size:28px;margin-bottom:4px">Vérifier une fiche</h1>
   <p id="stats" class="text-sm" style="color:var(--text-secondary);margin-bottom:20px">Chargement…</p>
   <div id="workspace"></div>

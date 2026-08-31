@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neogenea — Dossier de présentation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+    --page: #ffffff;
+    --ink: #1c1917;
+    --ink-faded: #44403c;
+    --ink-ghost: #78716c;
+    --rule: #d6d3d1;
+    --military: #1e3a5f;
+    --military-light: #2d5a88;
+    --stamp: #7c2d12;
+    --success: #166534;
+    --wash: #f7f4ef;
+    --display: 'Playfair Display', serif;
+    --body: 'Inter', sans-serif;
+    --mono: 'JetBrains Mono', monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: var(--body); color: var(--ink); font-size: 10.5pt; line-height: 1.55; background: #e5e5e5; }
+
+.page {
+    width: 210mm; min-height: 297mm; padding: 20mm 22mm; margin: 0 auto 8mm; background: var(--page);
+    position: relative; box-shadow: 0 1px 6px rgba(0,0,0,0.15);
+    display: flex; flex-direction: column;
+}
+
+h1 { font-family: var(--display); font-weight: 900; letter-spacing: -0.02em; line-height: 1.1; }
+h2 { font-family: var(--display); font-weight: 700; font-size: 19pt; letter-spacing: -0.01em; color: var(--ink); margin-bottom: 8px; }
+h3 { font-family: var(--body); font-weight: 600; font-size: 11.5pt; margin: 14px 0 4px; color: var(--military); }
+p { margin-bottom: 8px; color: var(--ink-faded); }
+strong { color: var(--ink); font-weight: 600; }
+ul { margin: 6px 0 10px 18px; }
+li { margin-bottom: 4px; color: var(--ink-faded); }
+
+.eyebrow { font-family: var(--mono); font-size: 8.5pt; letter-spacing: 0.12em; text-transform: uppercase; color: var(--ink-ghost); margin-bottom: 6px; }
+.chapter-num { font-family: var(--mono); font-size: 9pt; color: var(--military); font-weight: 500; }
+.section-head { display: flex; align-items: baseline; gap: 10px; border-bottom: 1px solid var(--rule); padding-bottom: 8px; margin-bottom: 14px; }
+
+.divider { height: 1px; background: var(--rule); margin: 16px 0; }
+
+/* Cover image (full bleed) */
+.cover-page { padding: 0 !important; overflow: hidden; position: relative; }
+.cover-img { width: 100%; height: 100%; min-height: 297mm; object-fit: cover; display: block; }
+.cover-email-patch {
+    position: absolute; bottom: 2.5%; right: 0; left: 50%;
+    background: #fff; padding: 8px 5.5% 8px 10px;
+    font-family: var(--mono); font-size: 9pt; color: var(--military);
+    text-align: right; line-height: 1.4;
+}
+
+/* Cover (legacy text version) */
+.cover { display: flex; flex-direction: column; min-height: 257mm; }
+.cover-hero-num { font-family: var(--display); font-weight: 900; font-size: 90pt; line-height: 1; color: var(--military); letter-spacing: -0.03em; }
+.cover-title { font-family: var(--display); font-weight: 700; font-size: 26pt; line-height: 1.2; margin: 12px 0; max-width: 75%; }
+.cover-sub { font-size: 12pt; color: var(--ink-faded); max-width: 70%; }
+.cover-meta { margin-top: auto; padding-top: 20px; border-top: 2px solid var(--military); font-family: var(--mono); font-size: 9pt; color: var(--ink-ghost); display: flex; justify-content: space-between; }
+
+/* Stats */
+.stat-row { display: flex; gap: 20px; margin: 16px 0; }
+.stat { flex: 1; border-left: 3px solid var(--military); padding-left: 12px; }
+.stat .v { font-family: var(--mono); font-size: 17pt; color: var(--ink); }
+.stat .l { font-size: 8.5pt; color: var(--ink-ghost); text-transform: uppercase; letter-spacing: 0.04em; }
+
+/* Tech sidebar box */
+.tech-box { background: var(--wash); border: 1px solid var(--rule); border-left: 3px solid var(--military); padding: 12px 16px; margin: 12px 0; font-size: 9.5pt; }
+.tech-box .tag { font-family: var(--mono); font-size: 8pt; letter-spacing: 0.1em; text-transform: uppercase; color: var(--military); font-weight: 500; display: block; margin-bottom: 6px; }
+.tech-box p, .tech-box li { font-size: 9.5pt; }
+
+/* Pipeline */
+.pipeline { display: flex; align-items: stretch; gap: 6px; margin: 16px 0; }
+.pipeline .step { flex: 1; background: var(--wash); border: 1px solid var(--rule); border-radius: 4px; padding: 10px 8px; text-align: center; }
+.pipeline .step .n { font-family: var(--mono); font-size: 8pt; color: var(--military); }
+.pipeline .step .t { font-weight: 600; font-size: 9.5pt; margin: 3px 0; }
+.pipeline .step .d { font-size: 8pt; color: var(--ink-ghost); }
+.pipeline .arrow { display: flex; align-items: center; color: var(--military); font-size: 14pt; }
+
+/* Two-column */
+.cols { display: flex; gap: 20px; }
+.col { flex: 1; }
+
+/* Challenge table */
+.challenge { margin: 10px 0; padding-left: 14px; border-left: 2px solid var(--stamp); }
+.challenge .risk { font-weight: 600; color: var(--ink); font-size: 10pt; }
+.challenge .mit { font-size: 9.5pt; color: var(--ink-faded); }
+
+/* Collab cards */
+.collab { border: 1px solid var(--rule); border-radius: 4px; padding: 12px 14px; margin-bottom: 10px; }
+.collab .who { font-weight: 600; color: var(--military); margin-bottom: 3px; }
+.collab .what { font-size: 9.5pt; color: var(--ink-faded); }
+
+.footer-note { margin-top: auto; padding-top: 10px; font-family: var(--mono); font-size: 7.5pt; color: var(--ink-ghost); display: flex; justify-content: space-between; border-top: 1px solid var(--rule); }
+
+.callout { background: var(--military); color: #fff; padding: 14px 18px; border-radius: 4px; margin: 14px 0; }
+.callout p { color: #fff; margin: 0; }
+.callout strong { color: #fff; }
+
+@media print {
+    body { background: #fff; }
+    .page { margin: 0; box-shadow: none; width: 100%; min-height: auto; page-break-after: always; padding: 16mm 18mm; }
+    .page:last-child { page-break-after: auto; }
+    @page { size: A4; margin: 0; }
+}
+</style>
+</head>
+<body>
+
+<!-- ============ COVER ============ -->
+<div class="page cover-page">
+    <img src="img/dossier_cover.png" alt="Neogenea — Dossier de présentation" class="cover-img">
+    <div class="cover-email-patch">geneaneo@gmail.com</div>
+</div>
+
+<!-- ============ 1. VISION ============ -->
+<div class="page">
+    <div class="section-head">
+        <span class="chapter-num">01</span>
+        <h2>Vision &amp; mission</h2>
+    </div>
+
+    <p class="eyebrow">Le constat</p>
+    <p>
+        Depuis vingt ans, les services d'archives départementales ont numérisé des millions de pages
+        de registres manuscrits. Ces images sont en ligne, librement accessibles — mais elles restent
+        <strong>muettes</strong> : impossible de les interroger par nom. Pour retrouver un ancêtre dans
+        les fiches matricules militaires, il faut connaître sa classe de recrutement et son bureau ;
+        faute de quoi il faut explorer plusieurs bureaux et plusieurs classes, sans aucune certitude
+        de retrouver la bonne fiche.
+    </p>
+    <p>
+        L'indexation nominative — le travail qui rend une archive réellement consultable — demeure le
+        goulot d'étranglement. Réalisée manuellement, elle mobilise des bénévoles rares pendant des années
+        par département.
+    </p>
+
+    <p class="eyebrow" style="margin-top:16px;">Notre mission</p>
+    <p>
+        Neogenea utilise les modèles d'intelligence artificielle de vision pour <strong>lire automatiquement
+        l'écriture manuscrite du XIXe et du début du XXe siècle</strong>, et transformer chaque fiche en
+        une entrée recherchable : nom, prénom, classe, lien direct vers l'image d'origine.
+    </p>
+
+    <div class="callout">
+        <p><strong>En une phrase :</strong> rendre chaque ancêtre retrouvable en quelques secondes,
+        là où il fallait auparavant des heures de recherche — voire renoncer.</p>
+    </div>
+
+    <p class="eyebrow" style="margin-top:16px;">Au service des associations</p>
+    <p>
+        Neogenea a vocation à être <strong>porté par les associations généalogiques</strong>, en leur
+        apportant les outils modernes qui démultiplient leurs efforts existants et enrichissent leurs
+        bases de connaissances. Le projet ne se substitue pas à leur travail : il l'amplifie.
+    </p>
+    <p>
+        Les données produites sont <strong>partagées entre les participants et librement accessibles</strong>
+        — en open data, sans licence ni restriction d'usage. La connaissance générée appartient à tous
+        ceux qui contribuent à la faire vivre.
+    </p>
+
+    <p class="eyebrow" style="margin-top:16px;">L'ambition à long terme</p>
+    <p>
+        Le cœur du projet n'est pas une base de données figée, mais un <strong>procédé reproductible</strong>.
+        Une fois la chaîne de traitement établie, l'indexation d'un nouveau département — ou d'un autre type
+        de document manuscrit (état civil, registres notariaux) — devient une affaire de jours, non d'années.
+    </p>
+
+    <div class="footer-note"><span>Neogenea — Dossier de présentation</span><span>1</span></div>
+</div>
+
+<!-- ============ 2. OPPORTUNITÉ ============ -->
+<div class="page">
+    <div class="section-head">
+        <span class="chapter-num">02</span>
+        <h2>L'opportunité</h2>
+    </div>
+
+    <h3>La numérisation est faite. L'indexation reste à faire.</h3>
+    <p>
+        Le travail coûteux de numérisation a déjà été financé et réalisé par les archives publiques.
+        Ce qui manque, c'est la couche d'indexation qui rend ces fonds exploitables. C'est précisément
+        là que le coût et le temps restent prohibitifs avec les méthodes traditionnelles.
+    </p>
+
+    <h3>Pourquoi maintenant ?</h3>
+    <p>
+        Jusqu'en 2023, la reconnaissance automatique d'écriture manuscrite ancienne (HTR) plafonnait à des
+        taux d'erreur trop élevés pour un usage en production. Les modèles de vision-langage de nouvelle
+        génération ont franchi ce seuil en 2024-2025 : ils lisent désormais l'écriture cursive, gèrent le
+        contexte d'un document et distinguent les pages vierges. <strong>La technologie vient seulement de
+        devenir suffisamment fiable.</strong>
+    </p>
+
+    <h3>Une rupture de coût</h3>
+    <div class="stat-row">
+        <div class="stat"><div class="v">~30 €</div><div class="l">Coût de calcul / département</div></div>
+        <div class="stat"><div class="v">~10 h</div><div class="l">Traitement / 130 000 pages</div></div>
+        <div class="stat"><div class="v">Années</div><div class="l">Équivalent bénévole manuel</div></div>
+    </div>
+    <p>
+        Là où l'indexation manuelle d'un département représente des milliers d'heures de bénévolat étalées
+        sur plusieurs années, la chaîne automatisée traite l'équivalent en une nuit, pour le prix d'un repas.
+        Le rôle humain se déplace : de la saisie fastidieuse vers la <strong>vérification ciblée</strong>.
+    </p>
+
+    <h3>Un besoin largement non couvert</h3>
+    <p>
+        La France compte une centaine de départements, chacun détenant des dizaines à des centaines de
+        milliers de fiches matricules — sans parler de l'état civil et des autres séries. Seule une fraction
+        est aujourd'hui indexée nominativement. Le gisement est immense.
+    </p>
+
+    <h3>Au-delà des fiches matricules</h3>
+    <p>
+        Les fiches matricules ne sont qu'un point de départ. La même méthode s'applique à d'autres séries
+        manuscrites massivement numérisées mais peu indexées :
+    </p>
+    <ul>
+        <li><strong>Tables décennales</strong> — index récapitulatifs de l'état civil, clés d'entrée vers
+        les actes de naissance, mariage et décès.</li>
+        <li><strong>Registres notariaux</strong> — minutes et répertoires, parmi les fonds les plus riches
+        et les plus difficiles à dépouiller manuellement.</li>
+        <li><strong>Recensements de population</strong> — listes nominatives par foyer, précieuses pour
+        reconstituer un parcours familial dans le temps.</li>
+    </ul>
+    <p>
+        Chacune de ces séries représente un nouveau gisement à rendre recherchable, avec le même procédé.
+    </p>
+
+    <div class="footer-note"><span>Neogenea — Dossier de présentation</span><span>2</span></div>
+</div>
+
+<!-- ============ 3. RÉSULTATS ============ -->
+<div class="page">
+    <div class="section-head">
+        <span class="chapter-num">03</span>
+        <h2>Résultats à ce jour</h2>
+    </div>
+
+    <p>
+        Neogenea n'est pas un prototype. Le projet a déjà indexé l'intégralité des fiches matricules
+        du Haut-Rhin et publié un index public consultable.
+    </p>
+
+    <div class="stat-row">
+        <div class="stat"><div class="v">110 276</div><div class="l">Pages traitées (68)</div></div>
+        <div class="stat"><div class="v">81 698</div><div class="l">Soldats indexés</div></div>
+        <div class="stat"><div class="v">88 %</div><div class="l">Précision du modèle</div></div>
+    </div>
+
+    <h3>Couverture actuelle — Haut-Rhin</h3>
+    <ul>
+        <li><strong>Bureau de Mulhouse</strong> — 57 000 fiches, classes 1893 à 1921</li>
+        <li><strong>Bureau de Colmar</strong> — 53 000 fiches, classes 1895 à 1921</li>
+        <li>Index public en ligne sur <strong>neogenea.fr</strong>, avec lien direct vers chaque image aux Archives du Haut-Rhin</li>
+    </ul>
+
+    <h3>Qualité de lecture</h3>
+    <p>
+        Le modèle atteint <strong>88 % de précision exacte</strong> sur le couple nom + prénom. Seules les
+        lectures dépassant un seuil de confiance élevé sont publiées, et chaque résultat incertain est signalé.
+        À titre de comparaison, les solutions HTR commerciales généralistes affichent des taux d'erreur
+        nettement supérieurs sur ce type d'écriture.
+    </p>
+
+    <h3>Vérification participative</h3>
+    <p>
+        Le site propose déjà une interface où les généalogistes peuvent confirmer ou corriger les
+        transcriptions. Chaque correction alimente l'amélioration du modèle (apprentissage actif).
+    </p>
+
+    <div class="callout">
+        <p><strong>Prochaine étape démontrée :</strong> le Territoire de Belfort (90) est déjà catalogué —
+        233 registres, 133 000 pages, prêtes à être traitées. La preuve que « le département suivant »
+        n'est pas une promesse, mais une procédure.</p>
+    </div>
+
+    <div class="footer-note"><span>Neogenea — Dossier de présentation</span><span>3</span></div>
+</div>
+
+<!-- ============ 4. MÉTHODOLOGIE ============ -->
+<div class="page">
+    <div class="section-head">
+        <span class="chapter-num">04</span>
+        <h2>Méthodologie</h2>
+    </div>
+
+    <p>La chaîne de traitement suit cinq étapes, de l'image brute à l'index public.</p>
+
+    <div class="pipeline">
+        <div class="step"><div class="n">01</div><div class="t">Images</div><div class="d">Archives en ligne</div></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">02</div><div class="t">Lecture IA</div><div class="d">Modèle fine-tuné</div></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">03</div><div class="t">Filtrage</div><div class="d">Seuil de confiance</div></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">04</div><div class="t">Publication</div><div class="d">Index consultable</div></div>
+        <div class="arrow">→</div>
+        <div class="step"><div class="n">05</div><div class="t">Vérification</div><div class="d">Bénévoles</div></div>
+    </div>
+
+    <h3>Une boucle d'amélioration continue</h3>
+    <p>
+        La cinquième étape ne clôt pas le processus, elle le relance. Les corrections humaines deviennent
+        de nouveaux exemples d'entraînement : le modèle s'améliore à chaque cycle, et les fiches les plus
+        difficiles finissent par être lues correctement. C'est le principe de l'<strong>apprentissage actif</strong>.
+    </p>
+
+    <h3>L'humain au centre, pas en marge</h3>
+    <p>
+        Neogenea ne prétend pas remplacer le travail des généalogistes. L'IA prend en charge la lecture
+        de masse — fastidieuse et répétitive — pour <strong>libérer le temps humain vers ce qu'il fait de
+        mieux</strong> : vérifier les cas ambigus, contextualiser, recouper les sources. La machine propose,
+        l'humain valide.
+    </p>
+
+    <h3>Une publication prudente</h3>
+    <p>
+        Seules les lectures fiables sont publiées sans réserve. Les transcriptions incertaines sont affichées
+        avec un indicateur visuel distinct, invitant à la vérification. Ce principe de transparence sur la
+        confiance protège la crédibilité de l'index.
+    </p>
+
+    <div class="tech-box">
+        <span class="tag">Détail technique — confiance &amp; seuils</span>
+        <p>La confiance est calculée à partir de la probabilité moyenne des tokens générés par le modèle.
+        Les fiches au-dessus de 95 % sont publiées comme transcriptions automatiques ; au-dessus de 99 %,
+        elles sont considérées comme quasi sûres. Les pages vierges sont détectées et exclues automatiquement.</p>
+    </div>
+
+    <div class="footer-note"><span>Neogenea — Dossier de présentation</span><span>4</span></div>
+</div>
+
+<!-- ============ 5. TECHNOLOGIE ============ -->
+<div class="page">
+    <div class="section-head">
+        <span class="chapter-num">05</span>
+        <h2>La technologie</h2>
+    </div>
+
+    <h3>Un modèle qui « voit » et « lit » à la fois</h3>
+    <p>
+        Au cœur de Neogenea se trouve un <strong>modèle de vision-langage</strong> : une IA qui analyse
+        directement l'image d'une fiche et en produit le texte, sans étape intermédiaire de segmentation
+        caractère par caractère. Cette approche est ce qui permet de gérer l'écriture cursive, les ratures,
+        les abréviations et la mise en page variable des registres anciens.
+    </p>
+
+    <h3>Pourquoi pas l'OCR classique ?</h3>
+    <p>
+        Les moteurs OCR traditionnels, conçus pour le texte imprimé, échouent sur le manuscrit. Ils lisent
+        lettre par lettre, sans comprendre le contexte. Un modèle de vision-langage, lui, « comprend » qu'il
+        regarde une fiche militaire et sait où chercher le nom et le prénom — il lit comme le ferait un
+        humain entraîné.
+    </p>
+
+    <div class="tech-box">
+        <span class="tag">Détail technique — modèle &amp; entraînement</span>
+        <ul>
+            <li><strong>Modèle de base :</strong> Qwen2.5-VL-7B (vision-langage, 7 milliards de paramètres)</li>
+            <li><strong>Affinage :</strong> LoRA sur 5 500 exemples annotés manuellement (vérité terrain)</li>
+            <li><strong>Précision :</strong> 88 % exact sur nom+prénom ; détection des pages vierges intégrée</li>
+            <li><strong>Inférence :</strong> ~3,8 images/seconde sur GPU H100 via vLLM</li>
+            <li><strong>Coût :</strong> ~30 € de calcul cloud pour 130 000 pages</li>
+        </ul>
+    </div>
+
+    <h3>Une infrastructure légère et reproductible</h3>
+    <p>
+        L'ensemble repose sur des briques standard et peu coûteuses : calcul GPU à la demande pour
+        l'inférence, hébergement statique pour le site public, recherche sans serveur. Aucune infrastructure
+        lourde à maintenir.
+    </p>
+
+    <div class="tech-box">
+        <span class="tag">Détail technique — chaîne de bout en bout</span>
+        <p>Catalogue (API du visualiseur d'archives) → téléchargement &amp; recadrage des images →
+        inférence par lots (GPU cloud) → filtrage par confiance → génération de l'index → recherche
+        servie par fonction serverless interrogeant l'index en mémoire. Le site public est purement statique
+        (S3 + CloudFront), garantissant rapidité et coût d'hébergement quasi nul.</p>
+    </div>
+
+    <h3>Indépendance technologique</h3>
+    <p>
+        La méthode ne dépend d'aucun fournisseur unique : le modèle de base est ouvert, la chaîne est
+        documentée et transposable. Cela protège le projet et ses partenaires d'un verrouillage propriétaire.
+    </p>
+
+    <div class="footer-note"><span>Neogenea — Dossier de présentation</span><span>5</span></div>
+</div>
+
+<!-- ============ 6. BESOINS ============ -->
+<div class="page">
+    <div class="section-head">
+        <span class="chapter-num">06</span>
+        <h2>Ce dont le projet a besoin</h2>
+    </div>
+
+    <p>
+        Neogenea a démontré sa faisabilité technique seul. Pour passer à l'échelle et gagner en qualité,
+        le projet a besoin de <strong>partenaires</strong>. Voici les contributions les plus précieuses.
+    </p>
+
+    <h3>Vérité terrain &amp; vérification</h3>
+    <p>
+        La ressource la plus utile : des transcriptions vérifiées par des humains. Les relevés existants
+        des associations généalogiques, ou la participation de bénévoles sachant lire l'écriture ancienne,
+        permettent d'<strong>améliorer le modèle</strong> et de mesurer sa précision.
+    </p>
+
+    <h3>Accès aux fonds</h3>
+    <p>
+        Des services d'archives disposant de fonds numérisés mais non indexés — fiches matricules d'autres
+        départements, mais aussi état civil, registres notariaux. Chaque nouveau fonds est une occasion
+        de démontrer la reproductibilité de la méthode.
+    </p>
+
+    <h3>Diffusion par les cercles généalogiques</h3>
+    <p>
+        Les cercles et associations de généalogie sont les premiers relais du projet. Ce sont eux qui
+        connaissent les fonds, animent les communautés de chercheurs et donnent du sens aux données.
+        En intégrant l'index à leurs propres outils et en mobilisant leurs membres, ils démultiplient
+        la portée du travail et l'inscrivent dans une démarche collective et durable.
+    </p>
+
+    <h3>Moyens de calcul</h3>
+    <p>
+        Le coût unitaire est faible, mais la montée en charge sur de nombreux départements bénéficierait
+        de crédits de calcul ou d'un soutien institutionnel.
+    </p>
+
+    <div class="callout">
+        <p>Le projet est <strong>indépendant, gratuit et ouvert à la collaboration</strong>. Il ne
+        collecte ni ne revend de données personnelles. Sa pérennité repose sur des coûts faibles et
+        une méthode transparente.</p>
+    </div>
+
+    <div class="footer-note"><span>Neogenea — Dossier de présentation</span><span>6</span></div>
+</div>
+
+<!-- ============ 7. OPPORTUNITÉS & DÉFIS ============ -->
+<div class="page">
+    <div class="section-head">
+        <span class="chapter-num">07</span>
+        <h2>Opportunités &amp; défis</h2>
+    </div>
+
+    <h3>Opportunités de développement</h3>
+    <ul>
+        <li><strong>Expansion géographique</strong> — la méthode s'applique à tout département. Belfort,
+        les Vosges, le Doubs, le Bas-Rhin sont des cibles naturelles.</li>
+        <li><strong>Autres types de documents</strong> — état civil, recensements, registres notariaux
+        partagent les mêmes défis de lecture manuscrite.</li>
+        <li><strong>Partenariats institutionnels</strong> — archives, associations et plateformes ont
+        des intérêts complémentaires que le projet peut fédérer.</li>
+    </ul>
+
+    <h3>Défis anticipés &amp; réponses apportées</h3>
+
+    <div class="challenge">
+        <div class="risk">Erreurs de lecture de l'IA</div>
+        <div class="mit">→ Seuil de confiance élevé pour la publication, signalement visuel des incertitudes,
+        et vérification humaine en boucle. L'index ne prétend jamais à une exactitude absolue.</div>
+    </div>
+
+    <div class="challenge">
+        <div class="risk">Vie privée &amp; cadre légal</div>
+        <div class="mit">→ Seules les fiches librement communicables (au-delà des délais légaux, généralement
+        120 ans après la naissance) sont traitées. Aucune donnée sensible récente. Source toujours attribuée
+        aux archives départementales.</div>
+    </div>
+
+    <div class="challenge">
+        <div class="risk">Dépendance à la bonne volonté des archives</div>
+        <div class="mit">→ Le projet s'appuie sur des images déjà publiques et librement accessibles, et
+        renvoie systématiquement vers la source officielle, renforçant la visibilité des services d'archives
+        plutôt que de s'y substituer.</div>
+    </div>
+
+    <div class="challenge">
+        <div class="risk">Pérennité &amp; soutenabilité</div>
+        <div class="mit">→ Coûts d'exploitation très faibles (hébergement statique, calcul ponctuel),
+        méthode documentée et indépendante de tout fournisseur unique. Le projet ne repose pas sur un
+        financement continu pour rester en ligne.</div>
+    </div>
+
+    <div class="challenge">
+        <div class="risk">Qualité variable selon les écritures</div>
+        <div class="mit">→ L'apprentissage actif cible précisément les classes et écritures les plus
+        difficiles ; chaque correction améliore les lectures suivantes.</div>
+    </div>
+
+    <div class="footer-note"><span>Neogenea — Dossier de présentation</span><span>7</span></div>
+</div>
+
+<!-- ============ 8. COLLABORER ============ -->
+<div class="page">
+    <div class="section-head">
+        <span class="chapter-num">08</span>
+        <h2>Collaborer avec Neogenea</h2>
+    </div>
+
+    <p>Selon votre rôle, voici comment une collaboration peut prendre forme.</p>
+
+    <div class="collab">
+        <div class="who">Services d'archives</div>
+        <div class="what">Vous détenez des fonds numérisés non indexés ? Neogenea peut produire un index
+        nominatif renvoyant vers vos images, augmentant la consultation de vos collections sans charge
+        de travail pour vos équipes.</div>
+    </div>
+
+    <div class="collab">
+        <div class="who">Associations &amp; cercles généalogiques</div>
+        <div class="what">Vos relevés bénévoles constituent une vérité terrain précieuse. Un partenariat
+        d'échange améliore le modèle, et vos membres accèdent à un index enrichi. Vos contributeurs peuvent
+        aussi participer à la vérification en ligne.</div>
+    </div>
+
+    <div class="collab">
+        <div class="who">Plateformes généalogiques</div>
+        <div class="what">Les données structurées (nom, prénom, classe, lien source) peuvent être intégrées
+        par export ou API, élargissant votre offre documentaire avec une couverture nouvelle.</div>
+    </div>
+
+    <div class="collab">
+        <div class="who">Institutions &amp; soutiens</div>
+        <div class="what">Crédits de calcul, mise en relation, ou accompagnement pour étendre la méthode
+        à de nouveaux départements et types de documents.</div>
+    </div>
+
+    <div class="divider"></div>
+
+    <div style="margin-top: 18px; text-align: center;">
+        <p class="eyebrow">Contact</p>
+        <p style="font-family: var(--display); font-size: 16pt; color: var(--ink); margin-bottom: 4px;">Matthieu Croissant</p>
+        <p style="font-family: var(--mono); font-size: 11pt; color: var(--military); margin-bottom: 2px;">geneaneo@gmail.com</p>
+        <p style="font-family: var(--mono); font-size: 11pt; color: var(--military);">neogenea.fr</p>
+    </div>
+
+    <div class="callout" style="margin-top: 18px;">
+        <p style="text-align:center;"><strong>Essayez dès maintenant :</strong> rendez-vous sur neogenea.fr,
+        cherchez un patronyme alsacien, et retrouvez une fiche en quelques secondes.</p>
+    </div>
+
+    <div style="margin-top: 18px; padding-top: 12px; border-top: 1px solid var(--rule); font-size: 8.5pt; color: var(--ink-ghost);">
+        Projet de recherche indépendant, sans but lucratif, non affilié à un service d'archives.
+        Source des images : Archives départementales du Haut-Rhin (archives68.alsace.eu).
+        Les données ne sont ni collectées ni revendues.
+    </div>
+
+    <div class="footer-note"><span>Neogenea — Dossier de présentation</span><span>8</span></div>
+</div>
+
+</body>
+</html>

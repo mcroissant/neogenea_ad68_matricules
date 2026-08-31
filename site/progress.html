@@ -4,30 +4,54 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Avancement — Neogenea</title>
-<script src="https://cdn.tailwindcss.com"></script>
+<meta name="description" content="Suivez l'avancement de la transcription des fiches matricules militaires françaises, classe par classe et bureau de recrutement par bureau de recrutement.">
+<link rel="stylesheet" href="css/site.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/themes.css">
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap"></noscript>
 <style>
 .progress-bar { height: 28px; border-radius: 6px; overflow: hidden; display: flex; position: relative; border: 1px solid var(--border); }
 .progress-bar .seg { display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; overflow: hidden; white-space: nowrap; }
 .progress-bar .seg-verified { background: var(--accent, #8b4513); color: #fff; }
-.progress-bar .seg-auto { background: #c49a3c; color: #2c1810; }
+.progress-bar .seg-auto { background: #b8a070; color: #2c1810; }
 .progress-bar .seg-remaining { background: var(--bg-card, #fffdf7); color: var(--text-muted); }
-.legend { display: flex; gap: 16px; flex-wrap: wrap; margin-top: 10px; font-size: 13px; }
-.legend .dot { width: 12px; height: 12px; border-radius: 3px; display: inline-block; margin-right: 4px; vertical-align: middle; }
+.progress-bar .seg-untranscribed {
+    background: repeating-linear-gradient(45deg, #e7e2da, #e7e2da 5px, #d6d3d1 5px, #d6d3d1 10px);
+    color: var(--text-muted);
+}
+.bureau-picker { margin: 16px 0 24px; }
+.bureau-picker .filter-label {
+    display: block; margin-bottom: 6px; color: var(--text-muted);
+    font-size: 12px; letter-spacing: 0.03em; text-transform: uppercase;
+}
+.select-wrap { position: relative; display: inline-block; max-width: 100%; }
+.select-wrap select {
+    appearance: none; -webkit-appearance: none;
+    padding: 10px 42px 10px 14px; max-width: 100%; min-width: 280px;
+    border: 1px solid var(--border); border-radius: 8px;
+    background: var(--bg-card); color: var(--text-primary);
+    font-family: var(--font-body); font-size: 15px; cursor: pointer;
+}
+.select-wrap select:focus {
+    outline: none; border-color: var(--accent);
+    box-shadow: 0 0 0 3px var(--accent-subtle);
+}
+.select-wrap .caret {
+    position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+    pointer-events: none; color: var(--text-muted);
+}
 </style>
 </head>
 <body class="min-h-screen">
 
-<nav class="themed-nav px-6 py-4">
-    <div class="max-w-6xl mx-auto flex items-center justify-between">
-        <a href="index.html" class="text-xl font-bold themed-accent">Neogenea</a>
-        <div class="flex items-center gap-6 text-sm">
-            <a href="search.html" class="hover:opacity-80">Recherche</a>
-            <a href="progress.html" class="themed-accent">Avancement</a>
-            <a href="methodology.html" class="hover:opacity-80">Methodologie</a>
-            <a href="data.html" class="hover:opacity-80">Donnees</a>
+<nav class="themed-nav px-6 py-4" style="position:relative;">
+    <div class="max-w-5xl mx-auto flex items-center justify-between">
+        <a href="index.html" class="text-lg font-semibold" style="font-family: var(--font-display); letter-spacing: -0.02em;">Neogenea</a>
+        <input type="checkbox" id="navToggle" class="nav-toggle" hidden>
+        <label for="navToggle" class="nav-hamburger"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M2 4.75A.75.75 0 012.75 4h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 4.75zm0 5A.75.75 0 012.75 9h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 9.75zm0 5a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75a.75.75 0 01-.75-.75z" clip-rule="evenodd"/></svg></label>
+        <div class="nav-links text-sm">
+            <a href="search.html" class="hover:opacity-70">Recherche</a>
+            <a href="progress.html" class="hover:opacity-70">Avancement</a>
+            <a href="contribute.html" class="hover:opacity-70">Contribuer</a>
         </div>
     </div>
 </nav>
@@ -35,88 +59,207 @@
 <main class="max-w-4xl mx-auto px-6 py-12">
 
     <h1 class="text-3xl mb-2">Avancement de la transcription</h1>
-    <p class="themed-text-muted mb-8">Progression par classe militaire — Bureau de recrutement de Mulhouse.</p>
+    <p class="themed-text-muted mb-8">Progression par classe militaire, <span id="scopeSummary">bureau de recrutement par bureau de recrutement</span>.</p>
 
     <div class="themed-card rounded-xl p-6 mb-8">
-        <div class="grid grid-cols-3 gap-4 text-center mb-4">
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center mb-4">
             <div>
                 <div class="text-2xl font-bold themed-accent" id="totalVerified">—</div>
-                <div class="text-sm themed-text-muted">Verifies</div>
+                <div class="text-sm themed-text-muted">Vérifiés</div>
             </div>
             <div>
-                <div class="text-2xl font-bold" style="color:#c49a3c" id="totalAuto">—</div>
-                <div class="text-sm themed-text-muted">Transcription auto (&gt;99%)</div>
+                <div class="text-2xl font-bold" style="color:#8b7355" id="totalAuto">—</div>
+                <div class="text-sm themed-text-muted">Transcription auto (&gt;95%)</div>
             </div>
             <div>
                 <div class="text-2xl font-bold themed-text-muted" id="totalRemaining">—</div>
-                <div class="text-sm themed-text-muted">Non transcrits</div>
+                <div class="text-sm themed-text-muted">Faible précision</div>
+            </div>
+            <div>
+                <div class="text-2xl font-bold themed-text-muted" id="totalUntranscribed">—</div>
+                <div class="text-sm themed-text-muted">Non transcrit</div>
             </div>
         </div>
         <div class="progress-bar" id="totalBar"></div>
+        <div class="flex gap-4 text-xs mt-2 justify-center flex-wrap" style="color: var(--text-muted);">
+            <span class="flex items-center gap-1"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--accent);"></span> Vérifiés</span>
+            <span class="flex items-center gap-1"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:#b8a070;"></span> Auto (&gt;95%)</span>
+            <span class="flex items-center gap-1"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--bg-card);border:1px solid var(--border);"></span> Faible précision</span>
+            <span class="flex items-center gap-1"><span style="display:inline-block;width:10px;height:10px;border-radius:2px;background:repeating-linear-gradient(45deg,#e7e2da,#e7e2da 3px,#d6d3d1 3px,#d6d3d1 6px);"></span> Non transcrit</span>
+        </div>
+    </div>
+
+    <div class="bureau-picker">
+        <label class="filter-label" for="bureauSelect">Bureau de recrutement</label>
+        <div class="select-wrap">
+            <select id="bureauSelect" onchange="switchBureau(this.value)"></select>
+            <svg class="caret" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+        </div>
     </div>
 
     <div class="space-y-4" id="yearRows"></div>
 
 </main>
 
-<script src="js/theme.js"></script>
+<footer class="px-6 py-10 text-center text-xs" style="color: var(--ink-ghost); border-top: 1px solid var(--rule);">
+    Neogenea, 2026<br>
+    <a href="mentions-legales.html" class="hover:opacity-70" style="color: var(--ink-ghost);">Mentions légales</a> · <a href="confidentialite.html" class="hover:opacity-70" style="color: var(--ink-ghost);">Confidentialité</a> · <a href="mailto:geneaneo@gmail.com" class="hover:opacity-70" style="color: var(--military);">geneaneo@gmail.com</a>
+</footer>
+
 <script>
-function barSegments(verified, auto, total) {
-    const vPct = (verified / total * 100);
-    const aPct = (auto / total * 100);
-    const rPct = ((total - verified - auto) / total * 100);
+let DATA = null;
 
-    const vLabel = vPct >= 8 ? `${vPct.toFixed(0)}%` : '';
-    const aLabel = aPct >= 8 ? `${aPct.toFixed(0)}%` : '';
-    const rLabel = rPct >= 8 ? `${rPct.toFixed(0)}%` : '';
+const API_BASE = 'https://z7ytu3wp78.execute-api.eu-central-1.amazonaws.com';
+// Bureaux grouped by département, in the registry's curated order. Filled from
+// GET /meta (Postgres) — nothing about the coverage is hardcoded here, so a new
+// bureau appears after a DB reload with no edit to this file.
+let BUREAU_GROUPS = [];
 
-    return `<div class="seg seg-verified" style="width:${vPct.toFixed(1)}%">${vLabel}</div>` +
-           `<div class="seg seg-auto" style="width:${aPct.toFixed(1)}%">${aLabel}</div>` +
-           `<div class="seg seg-remaining" style="width:${rPct.toFixed(1)}%">${rLabel}</div>`;
+// inferred = crops actually transcribed (defaults to total for fully-done bureaux); the gap
+// total-inferred is "non transcrit" (e.g. Vosges, published partial). low = inferred-verified-auto.
+function barSegments(verified, auto, total, inferred) {
+    if (inferred == null) inferred = total;
+    const low = Math.max(0, inferred - verified - auto);
+    const untr = Math.max(0, total - inferred);
+    const pct = n => (n / total * 100);
+    const seg = (cls, n) => { const p = pct(n); const l = p >= 8 ? `${p.toFixed(0)}%` : '';
+        return `<div class="seg ${cls}" style="width:${p.toFixed(1)}%">${l}</div>`; };
+    return seg('seg-verified', verified) + seg('seg-auto', auto) +
+           seg('seg-remaining', low) + seg('seg-untranscribed', untr);
 }
 
 async function loadProgress() {
-    const resp = await fetch('data/progress.json');
-    const data = await resp.json();
+    try {
+        const [meta, prog] = await Promise.all([
+            fetch(API_BASE + '/meta').then(r => r.json()),
+            fetch(API_BASE + '/progress').then(r => r.json()),
+        ]);
+        // Rebuild the dept grouping from the registry, keeping its sort_order.
+        BUREAU_GROUPS = meta.departments.map(d => ({
+            dept: `${d.name} (${d.code})`,
+            bureaux: d.bureaux.map(id => {
+                const b = meta.bureaux.find(x => x.bureau === id);
+                return [id, b ? b.label : id];
+            }),
+        }));
+        DATA = prog;
+        const available = buildBureauSelect();
+        if (!available.length) throw new Error('no bureaux');
+        const wanted = new URLSearchParams(location.search).get('bureau');
+        switchBureau(available.includes(wanted) ? wanted : available[0]);
+    } catch (e) {
+        // The whole page is API-backed now, so a cold VPC Lambda or a DB blip
+        // would otherwise render a blank page with no explanation.
+        console.error('progress failed:', e);
+        document.querySelector('.bureau-picker').style.display = 'none';
+        document.getElementById('yearRows').innerHTML =
+            `<div class="text-center py-12 themed-text-muted">
+                <p class="text-lg">Données momentanément indisponibles.</p>
+                <p class="text-sm mt-2">Veuillez réessayer dans quelques instants.</p>
+             </div>`;
+    }
+}
 
-    let totalVerified = 0, totalAuto = 0, totalAll = 0;
+/* Fill the dropdown from the bureaux actually present in progress.json,
+   grouped by département and labelled with their card count. */
+function buildBureauSelect() {
+    const totals = {};
+    for (const row of DATA.years) {
+        const b = row.bureau || 'mulhouse';
+        totals[b] = (totals[b] || 0) + row.total;
+    }
+    const select = document.getElementById('bureauSelect');
+    const available = [];
+    let deptCount = 0;
+    select.innerHTML = '';
+    for (const group of BUREAU_GROUPS) {
+        const present = group.bureaux.filter(([id]) => id in totals);
+        if (present.length === 0) continue;
+        deptCount++;
+        const og = document.createElement('optgroup');
+        og.label = group.dept;
+        for (const [id, label] of present) {
+            const opt = document.createElement('option');
+            opt.value = id;
+            opt.textContent = `${label} — ${totals[id].toLocaleString('fr-FR')} fiches`;
+            og.appendChild(opt);
+            available.push(id);
+        }
+        select.appendChild(og);
+    }
+    // Scope sentence counts itself from the data — no edit needed per new département.
+    const b = available.length, d = deptCount;
+    document.getElementById('scopeSummary').textContent = b === 1
+        ? 'pour le seul bureau de recrutement indexé à ce jour'
+        : `pour chacun des ${b} bureaux de recrutement indexés` +
+          (d > 1 ? `, répartis sur ${d} départements` : '');
+    return available;
+}
 
-    const container = document.getElementById('yearRows');
-    container.innerHTML = '';
+function switchBureau(bureau) {
+    document.getElementById('bureauSelect').value = bureau;
+    const url = new URL(location.href);
+    url.searchParams.set('bureau', bureau);
+    history.replaceState(null, '', url);
 
-    for (const row of data.years) {
+    const years = DATA.years.filter(y => (y.bureau || 'mulhouse') === bureau);
+
+    // Update totals (across all bureaus)
+    let totalVerified = 0, totalAuto = 0, totalAll = 0, totalInferred = 0;
+    for (const row of DATA.years) {
         totalVerified += row.verified;
         totalAuto += row.auto;
         totalAll += row.total;
+        totalInferred += (row.inferred != null ? row.inferred : row.total);
+    }
+    const totalLow = Math.max(0, totalInferred - totalVerified - totalAuto);
+    const totalUntr = Math.max(0, totalAll - totalInferred);
+    document.getElementById('totalVerified').textContent = totalVerified.toLocaleString('fr-FR');
+    document.getElementById('totalAuto').textContent = totalAuto.toLocaleString('fr-FR');
+    document.getElementById('totalRemaining').textContent = totalLow.toLocaleString('fr-FR');
+    document.getElementById('totalUntranscribed').textContent = totalUntr.toLocaleString('fr-FR');
+    document.getElementById('totalBar').innerHTML = barSegments(totalVerified, totalAuto, totalAll, totalInferred);
 
-        const remaining = row.total - row.verified - row.auto;
+    // Render year rows for selected bureau
+    const container = document.getElementById('yearRows');
+    if (years.length === 0) {
+        const label = (BUREAU_GROUPS.flatMap(g => g.bureaux).find(([id]) => id === bureau) || [, bureau])[1];
+        container.innerHTML = `<div class="text-center py-12 themed-text-muted">
+            <p class="text-lg">Données à venir</p>
+            <p class="text-sm mt-2">Le bureau de ${label} sera indexé prochainement.</p>
+        </div>`;
+        return;
+    }
 
+    container.innerHTML = '';
+    for (const row of years) {
+        const inferred = row.inferred != null ? row.inferred : row.total;
+        const low = Math.max(0, inferred - row.verified - row.auto);
+        const untr = Math.max(0, row.total - inferred);
+        const untrSpan = untr > 0 ? `<span>${untr.toLocaleString('fr-FR')} non transcrit</span>` : '';
         container.innerHTML += `
         <div class="themed-card rounded-lg p-4">
             <div class="flex justify-between items-center mb-2">
                 <span class="font-semibold">Classe ${row.year}</span>
-                <span class="text-sm themed-text-muted">${row.verified + row.auto} / ${row.total} fiches</span>
+                <span class="text-sm themed-text-muted">${(row.verified + row.auto).toLocaleString('fr-FR')} / ${row.total.toLocaleString('fr-FR')} fiches</span>
             </div>
             <div class="progress-bar">
-                ${barSegments(row.verified, row.auto, row.total)}
+                ${barSegments(row.verified, row.auto, row.total, inferred)}
             </div>
-            <div class="flex justify-between text-xs themed-text-muted mt-1">
-                <span>${row.verified} verifies</span>
-                <span>${row.auto} auto</span>
-                <span>${remaining} non transcrits</span>
+            <div class="flex justify-between text-xs themed-text-muted mt-1 flex-wrap gap-x-3">
+                <span>${row.verified.toLocaleString('fr-FR')} vérifiés</span>
+                <span>${row.auto.toLocaleString('fr-FR')} auto</span>
+                <span>${low.toLocaleString('fr-FR')} faible précision</span>
+                ${untrSpan}
             </div>
         </div>`;
     }
-
-    const totalRem = totalAll - totalVerified - totalAuto;
-    document.getElementById('totalVerified').textContent = totalVerified.toLocaleString('fr-FR');
-    document.getElementById('totalAuto').textContent = totalAuto.toLocaleString('fr-FR');
-    document.getElementById('totalRemaining').textContent = totalRem.toLocaleString('fr-FR');
-    document.getElementById('totalBar').innerHTML = barSegments(totalVerified, totalAuto, totalAll);
 }
 
 loadProgress();
 </script>
 
+<script data-goatcounter="https://neogenea.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Plus de 500 000 fiches matricules militaires françaises, lues par IA et recherchables par nom, avec lien direct vers la fiche scannée. Projet libre et gratuit.">
+<meta name="description" content="Plus de 3,5 millions de fiches matricules militaires françaises, lues par IA et recherchables par nom, avec lien direct vers la fiche scannée. Projet libre et gratuit.">
 <meta property="og:title" content="Neogenea — Fiches matricules militaires recherchables par nom">
 <meta property="og:description" content="Retrouvez vos ancêtres soldats : fiches matricules militaires françaises, lues par IA, recherchables par nom, avec lien direct vers l'image scannée. Libre et gratuit.">
 <meta property="og:type" content="website">
@@ -76,8 +76,8 @@
             <div class="stat-label">Classes couvertes</div>
         </div>
         <div class="stat-block">
-            <div class="stat-value" id="deptCount">9</div>
-            <div class="stat-label">Départements — <span id="deptList">25 · 39 · 54 · 55 · 57 · 68 · 70 · 88 · 90</span></div>
+            <div class="stat-value" id="deptCount">27</div>
+            <div class="stat-label">Départements — <span id="deptList">08 · 10 · 16 · 17 · 18 · 21 · 25 · 27 · 36 · 37 · 39 · 51 · 52 · 54 · 55 · 56 · 57 · 58 · 68 · 70 · 71 · 76 · 79 · 86 · 88 · 89 · 90</span></div>
         </div>
     </section>
 
@@ -87,18 +87,22 @@
     <section class="py-16">
         <p class="step-marker mb-3">Couverture</p>
         <h2 class="text-3xl mb-8">Départements couverts</h2>
-        <div class="grid md:grid-cols-2 gap-10 items-center">
-            <div>
-                <object data="img/france_map.svg?v=ch-ds-18d" type="image/svg+xml" style="width:100%;max-width:400px;"></object>
+        <div class="grid md:grid-cols-5 gap-10 items-center">
+            <div class="md:col-span-3">
+                <object data="img/france_map.svg?v=map34-clickable" type="image/svg+xml" style="width:100%;max-width:560px;"></object>
             </div>
-            <div class="space-y-4">
+            <div class="md:col-span-2 space-y-4">
                 <div class="flex items-center gap-3">
                     <span style="width:16px;height:16px;border-radius:3px;background:#1e3a5f;display:inline-block;"></span>
                     <span><strong>Indexé par Neogenea</strong></span>
                 </div>
                 <div class="flex items-center gap-3">
-                    <span style="width:16px;height:16px;border-radius:3px;background:rgba(30,58,95,0.3);display:inline-block;border:1px solid #1e3a5f;"></span>
-                    <span><strong>Prochaine cible</strong></span>
+                    <span style="width:16px;height:16px;border-radius:3px;background:rgba(30,58,95,0.6);display:inline-block;border:1px solid #1e3a5f;"></span>
+                    <span><strong>En cours de traitement</strong></span>
+                </div>
+                <div class="flex items-center gap-3">
+                    <span style="width:16px;height:16px;border-radius:3px;background:#5b8a72;display:inline-block;"></span>
+                    <span><strong>Déjà indexé (archive ou association)</strong></span>
                 </div>
                 <div class="flex items-center gap-3">
                     <span style="width:16px;height:16px;border-radius:3px;background:rgba(214,211,209,0.45);display:inline-block;border:1.5px dashed #8c857c;"></span>
@@ -232,7 +236,7 @@ function renderMeta(m){
 // updates this page with no edit here. The hardcoded call below paints last
 // known-good numbers first, so a cold VPC Lambda or a DB blip never leaves the
 // hero showing "..." — /meta overwrites them a moment later.
-renderStats({soldiers:1996850,pages:2722879});
+renderStats({soldiers:3599235,pages:4778847});
 fetch('https://z7ytu3wp78.execute-api.eu-central-1.amazonaws.com/meta')
     .then(r=>r.json()).then(renderMeta).catch(()=>{});
 </script>

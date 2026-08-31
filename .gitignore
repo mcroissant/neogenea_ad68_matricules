@@ -1,0 +1,7 @@
+.DS_Store
+
+# Build output of neogenea/matricules/tools/build_site_data.py — index.json, bureaux/,
+# progress.json, review_pool.json. 1.8 GB, regenerated on every publish. index.json and
+# progress.json were committed here by accident before this file existed; both are now
+# untracked (the history keeps the old copies).
+site/data/

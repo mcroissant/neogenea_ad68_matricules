@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neogenea — Flyer</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Serif+4:wght@400;600&display=swap');
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Source Serif 4', Georgia, serif; background: #f5f0e8; color: #2c1810; }
+.page {
+    width: 210mm; min-height: 297mm; margin: 0 auto; padding: 20mm;
+    display: flex; flex-direction: column; gap: 16px;
+}
+h1 { font-family: 'Cormorant Garamond', serif; font-size: 36px; color: #8b4513; text-align: center; }
+h2 { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: #8b4513; margin-top: 12px; }
+.subtitle { text-align: center; font-size: 16px; color: #5c4033; margin-bottom: 16px; }
+.stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin: 16px 0; }
+.stat { background: #fffdf7; border: 1px solid #d4c5a9; border-radius: 8px; padding: 16px; text-align: center; }
+.stat .n { font-size: 28px; font-weight: bold; color: #8b4513; font-family: 'Cormorant Garamond', serif; }
+.stat .label { font-size: 12px; color: #5c4033; }
+.section { margin: 12px 0; }
+.section p { margin: 6px 0; line-height: 1.6; }
+.highlight { background: #fffdf7; border-left: 3px solid #8b4513; padding: 12px 16px; margin: 12px 0; }
+.qr { text-align: center; margin: 20px 0; }
+.qr img { width: 120px; height: 120px; }
+.qr .url { font-size: 14px; color: #8b4513; margin-top: 8px; }
+.footer { text-align: center; font-size: 12px; color: #8b7355; margin-top: auto; border-top: 1px solid #d4c5a9; padding-top: 12px; }
+ul { padding-left: 20px; }
+li { margin: 4px 0; line-height: 1.5; }
+@media print { .page { margin: 0; padding: 15mm; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>Neogenea</h1>
+<p class="subtitle">Retrouvez vos ancêtres soldats d'Alsace en quelques secondes</p>
+
+<div class="stats">
+    <div class="stat">
+        <div class="n">40 000+</div>
+        <div class="label">Soldats indexés</div>
+    </div>
+    <div class="stat">
+        <div class="n">57 000</div>
+        <div class="label">Fiches matricules</div>
+    </div>
+    <div class="stat">
+        <div class="n">1893–1921</div>
+        <div class="label">Classes militaires couvertes</div>
+    </div>
+</div>
+
+<div class="section">
+    <h2>Le problème</h2>
+    <p>Les fiches matricules militaires des Archives du Haut-Rhin représentent une mine d'or pour les généalogistes — nom, prénom, lieu de naissance, signalement, parcours militaire complet. Des tables alphabétiques existent, mais il faut connaître la classe de recrutement de l'ancêtre. En Alsace, les registres sont souvent <strong>incomplets et reconstitués a posteriori</strong> après les annexions, rendant la recherche particulièrement difficile.</p>
+</div>
+
+<div class="section">
+    <h2>La solution</h2>
+    <p>Un modèle d'intelligence artificielle entraîné spécialement sur l'écriture du XIXe siècle lit automatiquement chaque fiche et en extrait le nom et le prénom du soldat. Chaque transcription est liée à l'image originale dans les archives.</p>
+</div>
+
+<div class="highlight">
+    <strong>Recherchez par nom, sans connaître la classe</strong> — tapez un patronyme et trouvez instantanément toutes les fiches correspondantes sur l'ensemble des registres, avec lien direct vers le document original aux archives départementales.
+</div>
+
+<div class="section">
+    <h2>Couverture</h2>
+    <ul>
+        <li><strong>Bureau de Mulhouse</strong> — 57 000 fiches, classes 1893 à 1921 (indexé)</li>
+        <li><strong>Bureau de Colmar</strong> — 53 000 fiches, classes 1895 à 1921 (en cours)</li>
+        <li>Précision du modèle : <strong>88%</strong> sur les noms et prénoms</li>
+        <li>Vérification humaine en cours — 5 500 fiches validées manuellement</li>
+    </ul>
+</div>
+
+<div class="section">
+    <h2>Comment ça marche</h2>
+    <ul>
+        <li><strong>1.</strong> Les images sont lues depuis les Archives du Haut-Rhin</li>
+        <li><strong>2.</strong> Un modèle de vision par intelligence artificielle lit l'écriture manuscrite</li>
+        <li><strong>3.</strong> Les résultats haute confiance (&gt;99%) sont publiés directement</li>
+        <li><strong>4.</strong> Les cas incertains sont vérifiés par des bénévoles</li>
+    </ul>
+</div>
+
+<div class="qr">
+    <div style="width:120px;height:120px;border:2px solid #8b4513;margin:0 auto;display:flex;align-items:center;justify-content:center;font-size:10px;color:#8b7355;">[QR Code]</div>
+    <div class="url">neogenea.github.io</div>
+</div>
+
+<div class="section" style="text-align:center;">
+    <p><strong>Participez !</strong> Vous savez lire l'écriture ancienne ? Aidez-nous à vérifier les transcriptions et à enrichir l'index. Chaque vérification est un pas de plus vers un index complet.</p>
+</div>
+
+<div class="footer">
+    Neogenea, 2026<br>
+    Projet de recherche open source — Données ouvertes — Non affilié aux archives
+</div>
+
+</div>
+</body>
+</html>

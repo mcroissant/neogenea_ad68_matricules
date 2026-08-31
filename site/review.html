@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="parchemin">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vérification — Neogenea</title>
+<meta name="description" content="Vérifiez les transcriptions automatiques de fiches matricules militaires françaises. Aidez à améliorer l'index Neogenea.">
+<link rel="stylesheet" href="css/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap"></noscript>
+<style>
+.action-btn {
+    padding: 14px 28px; border-radius: 12px; font-size: 18px; font-weight: 600;
+    cursor: pointer; border: 2px solid transparent; transition: all 0.15s;
+    font-family: var(--font-body);
+}
+.btn-ok { background: var(--success); color: #fff; }
+.btn-ok:hover { background: #14532d; }
+.btn-wrong { background: var(--stamp); color: #fff; }
+.btn-wrong:hover { background: #9a3412; }
+.btn-edit { background: var(--military); color: #fff; }
+.btn-edit:hover { background: var(--military-light); }
+.btn-save { background: var(--success); color: #fff; }
+.btn-save:hover { background: #14532d; }
+.progress-fill { height: 6px; border-radius: 3px; background: var(--accent); transition: width 0.3s; }
+.progress-track { height: 6px; border-radius: 3px; background: var(--border); }
+.card-image { width: 100%; border-radius: 8px; }
+.edit-input {
+    width: 100%; padding: 10px 14px; border-radius: 8px; font-size: 16px;
+    background: var(--bg-primary); border: 1px solid var(--border); color: var(--text-primary);
+    font-family: var(--font-body);
+}
+</style>
+</head>
+<body class="min-h-screen">
+
+<nav class="themed-nav px-6 py-4" style="position:relative;">
+    <div class="max-w-5xl mx-auto flex items-center justify-between">
+        <a href="index.html" class="text-lg font-semibold" style="font-family: var(--font-display); letter-spacing: -0.02em;">Neogenea</a>
+        <div class="flex items-center gap-4 text-sm">
+            <span id="progressText" class="themed-text-muted">...</span>
+        </div>
+    </div>
+</nav>
+
+<main class="max-w-6xl mx-auto px-4 py-8">
+
+    <!-- Loading -->
+    <div id="loading" class="text-center py-20">
+        <p class="text-xl themed-text-muted">Chargement de la session...</p>
+    </div>
+
+    <!-- Review card -->
+    <div id="reviewCard" class="hidden">
+        <div class="progress-track mb-6">
+            <div class="progress-fill" id="progressBar" style="width: 0%"></div>
+        </div>
+
+        <div class="themed-card rounded-xl overflow-hidden">
+            <img id="cardImage" class="card-image w-full" src="" alt="Fiche matricule">
+            <div class="p-6">
+                <p class="text-sm themed-text-muted mb-1">Transcription automatique :</p>
+                <p class="text-2xl font-bold mb-1">
+                    <span id="cardLastName"></span>,
+                    <span id="cardFirstName" class="themed-text-secondary" style="font-weight:400"></span>
+                </p>
+                <p class="text-sm themed-text-muted">
+                    Classe <span id="cardYear"></span> — <span id="cardBureau"></span>
+                </p>
+                <a id="cardViewerLink" href="#" target="_blank" rel="noopener"
+                   class="inline-block mt-2 text-sm themed-accent hover:opacity-70">
+                    Voir l'original sur les archives →
+                </a>
+            </div>
+        </div>
+
+        <!-- Action buttons -->
+        <div id="actionButtons" class="flex gap-4 mt-6 justify-center">
+            <button class="action-btn btn-ok" onclick="respond('ok')">Correct <span class="text-xs opacity-60">(C)</span></button>
+            <button id="btnWrong" class="action-btn btn-wrong" onclick="respond('wrong')">Faux <span class="text-xs opacity-60">(F)</span></button>
+            <button id="btnEdit" class="action-btn btn-edit hidden" onclick="showEdit()">Corriger <span class="text-xs opacity-60">(E)</span></button>
+        </div>
+
+        <!-- Edit form (correct mode) -->
+        <div id="editForm" class="hidden mt-6 themed-card rounded-xl p-6 space-y-4">
+            <div>
+                <label class="block text-sm font-semibold mb-1">Nom</label>
+                <input type="text" id="editLastName" class="edit-input">
+            </div>
+            <div>
+                <label class="block text-sm font-semibold mb-1">Prénom(s)</label>
+                <input type="text" id="editFirstName" class="edit-input">
+            </div>
+            <button class="action-btn btn-save w-full" onclick="submitCorrection()">Valider la correction</button>
+        </div>
+    </div>
+
+    <!-- Done screen -->
+    <div id="doneScreen" class="hidden text-center py-16">
+        <h2 class="text-3xl mb-4">Merci !</h2>
+        <div class="themed-card rounded-xl p-8 mb-6">
+            <div class="grid grid-cols-2 gap-4">
+                <div>
+                    <div class="text-3xl font-bold themed-accent" id="doneOk">0</div>
+                    <div class="text-sm themed-text-muted">Confirmés</div>
+                </div>
+                <div>
+                    <div class="text-3xl font-bold" style="color:var(--stamp)" id="doneFixed">0</div>
+                    <div class="text-sm themed-text-muted">Corrigés / signalés</div>
+                </div>
+            </div>
+        </div>
+        <p class="themed-text-muted mb-6">
+            Chaque vérification aide à rendre l'index plus fiable.
+        </p>
+        <a href="contribute.html" class="themed-btn px-6 py-3 rounded-lg font-semibold">
+            Vérifier d'autres fiches
+        </a>
+    </div>
+
+    <!-- Error -->
+    <div id="errorScreen" class="hidden text-center py-20">
+        <p class="text-xl themed-text-muted">Session introuvable.</p>
+        <a href="contribute.html" class="inline-block mt-4 themed-accent">Commencer une nouvelle session</a>
+    </div>
+
+</main>
+
+<footer class="px-6 py-10 text-center text-xs" style="color: var(--ink-ghost); border-top: 1px solid var(--rule);">
+    Neogenea, 2026<br>
+    <a href="mentions-legales.html" class="hover:opacity-70" style="color: var(--ink-ghost);">Mentions légales</a> · <a href="confidentialite.html" class="hover:opacity-70" style="color: var(--ink-ghost);">Confidentialité</a> · <a href="mailto:geneaneo@gmail.com" class="hover:opacity-70" style="color: var(--military);">geneaneo@gmail.com</a>
+</footer>
+
+<script>
+const S3_DATA = 'https://neogenea-ad68-matricules.s3.eu-central-1.amazonaws.com';
+const S3_IMAGES = S3_DATA + '/inference/crops_quarter';
+const S3_IMAGES_COLMAR = S3_DATA + '/colmar/crops_quarter';
+
+let SESSION = null;
+let CURRENT = 0;
+
+async function loadSession() {
+    const params = new URLSearchParams(window.location.search);
+    const sessionId = params.get('s');
+    if (!sessionId) { showError(); return; }
+
+    try {
+        const resp = await fetch(`${S3_DATA}/curation/sessions/${sessionId}.json`);
+        if (!resp.ok) { showError(); return; }
+        SESSION = await resp.json();
+        CURRENT = SESSION.responses.length;
+        if (CURRENT >= SESSION.items.length) {
+            showDone();
+        } else {
+            showCard();
+        }
+    } catch (e) {
+        console.error(e);
+        showError();
+    }
+}
+
+function showCard() {
+    document.getElementById('loading').classList.add('hidden');
+    document.getElementById('reviewCard').classList.remove('hidden');
+
+    const item = SESSION.items[CURRENT];
+    const isColmar = item.bureau === 'colmar';
+    const imgBase = isColmar ? S3_IMAGES_COLMAR : S3_IMAGES;
+
+    document.getElementById('cardImage').src = `${imgBase}/${item.image}`;
+    document.getElementById('cardLastName').textContent = item.last_name.toUpperCase();
+    document.getElementById('cardFirstName').textContent = item.first_name;
+    document.getElementById('cardYear').textContent = item.class_year;
+    document.getElementById('cardBureau').textContent = item.bureau === 'colmar' ? 'Colmar' : 'Mulhouse';
+    document.getElementById('cardViewerLink').href = item.viewer_url;
+
+    // Mode
+    if (SESSION.mode === 'correct') {
+        document.getElementById('btnWrong').classList.add('hidden');
+        document.getElementById('btnEdit').classList.remove('hidden');
+    } else {
+        document.getElementById('btnWrong').classList.remove('hidden');
+        document.getElementById('btnEdit').classList.add('hidden');
+    }
+
+    document.getElementById('editForm').classList.add('hidden');
+    document.getElementById('actionButtons').classList.remove('hidden');
+
+    updateProgress();
+}
+
+function updateProgress() {
+    const total = SESSION.items.length;
+    document.getElementById('progressText').textContent = `${CURRENT + 1} / ${total}`;
+    document.getElementById('progressBar').style.width = `${(CURRENT / total) * 100}%`;
+}
+
+function showEdit() {
+    const item = SESSION.items[CURRENT];
+    document.getElementById('editLastName').value = item.last_name;
+    document.getElementById('editFirstName').value = item.first_name;
+    document.getElementById('editForm').classList.remove('hidden');
+    document.getElementById('actionButtons').classList.add('hidden');
+    document.getElementById('editLastName').focus();
+}
+
+function submitCorrection() {
+    const lastName = document.getElementById('editLastName').value.trim();
+    const firstName = document.getElementById('editFirstName').value.trim();
+    if (!lastName) return;
+    respond('corrected', lastName, firstName);
+}
+
+async function respond(status, lastName, firstName) {
+    const item = SESSION.items[CURRENT];
+    const response = {
+        index: CURRENT,
+        status: status,
+        timestamp: new Date().toISOString(),
+    };
+
+    if (status === 'corrected') {
+        response.last_name = lastName;
+        response.first_name = firstName;
+    } else if (status === 'ok') {
+        response.last_name = item.last_name;
+        response.first_name = item.first_name;
+    }
+
+    SESSION.responses.push(response);
+    CURRENT++;
+
+    // Save session to S3
+    try {
+        await fetch(`${S3_DATA}/curation/sessions/${SESSION.id}.json`, {
+            method: 'PUT',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(SESSION),
+        });
+    } catch (e) {
+        console.error('Save failed:', e);
+    }
+
+    if (CURRENT >= SESSION.items.length) {
+        showDone();
+    } else {
+        showCard();
+    }
+}
+
+function showDone() {
+    document.getElementById('loading').classList.add('hidden');
+    document.getElementById('reviewCard').classList.add('hidden');
+    document.getElementById('doneScreen').classList.remove('hidden');
+
+    const ok = SESSION.responses.filter(r => r.status === 'ok').length;
+    const fixed = SESSION.responses.filter(r => r.status !== 'ok').length;
+    document.getElementById('doneOk').textContent = ok;
+    document.getElementById('doneFixed').textContent = fixed;
+    document.getElementById('progressText').textContent = 'Terminé';
+}
+
+function showError() {
+    document.getElementById('loading').classList.add('hidden');
+    document.getElementById('errorScreen').classList.remove('hidden');
+}
+
+document.addEventListener('keydown', function(e) {
+    // Don't trigger shortcuts when typing in input fields
+    if (document.activeElement && (document.activeElement.id === 'editLastName' || document.activeElement.id === 'editFirstName')) return;
+    // Only act when the review card is visible and action buttons are shown
+    if (document.getElementById('reviewCard').classList.contains('hidden')) return;
+    if (document.getElementById('actionButtons').classList.contains('hidden')) return;
+
+    const key = e.key.toLowerCase();
+
+    if (key === 'c' || key === 'enter') {
+        e.preventDefault();
+        respond('ok');
+    } else if ((key === 'f' || key === 'x') && SESSION && SESSION.mode === 'confirm') {
+        e.preventDefault();
+        respond('wrong');
+    } else if (key === 'e' && SESSION && SESSION.mode === 'correct') {
+        e.preventDefault();
+        showEdit();
+    }
+});
+
+loadSession();
+</script>
+
+<script data-goatcounter="https://neogenea.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

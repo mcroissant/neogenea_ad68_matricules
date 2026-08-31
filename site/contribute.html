@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="parchemin">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Aidez à vérifier et corriger les transcriptions : 10 minutes suffisent pour valider une dizaine de fiches matricules.">
+<meta property="og:title" content="Contribuer — Neogenea">
+<meta property="og:description" content="Aidez à vérifier et corriger les transcriptions : 10 minutes suffisent pour valider une dizaine de fiches matricules.">
+<meta property="og:url" content="https://neogenea.fr/contribute.html">
+<meta property="og:image" content="https://neogenea.fr/img/fiche_exemple_opt.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Contribuer — Neogenea</title>
+<link rel="stylesheet" href="css/site.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preload" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" as="style" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap"></noscript>
+</head>
+<body class="min-h-screen">
+
+<nav class="themed-nav px-6 py-4" style="position:relative;">
+    <div class="max-w-5xl mx-auto flex items-center justify-between">
+        <a href="index.html" class="text-lg font-semibold" style="font-family: var(--font-display); letter-spacing: -0.02em;">Neogenea</a>
+        <input type="checkbox" id="navToggle" class="nav-toggle" hidden>
+        <label for="navToggle" class="nav-hamburger"><svg viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M2 4.75A.75.75 0 012.75 4h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 4.75zm0 5A.75.75 0 012.75 9h14.5a.75.75 0 010 1.5H2.75A.75.75 0 012 9.75zm0 5a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H2.75a.75.75 0 01-.75-.75z" clip-rule="evenodd"/></svg></label>
+        <div class="nav-links text-sm">
+            <a href="search.html" class="hover:opacity-70">Recherche</a>
+            <a href="progress.html" class="hover:opacity-70">Avancement</a>
+            <a href="contribute.html" class="hover:opacity-70">Contribuer</a>
+        </div>
+    </div>
+</nav>
+
+<main class="max-w-xl mx-auto px-6 py-12">
+
+    <h1 class="text-3xl mb-2">Aidez-nous</h1>
+    <p class="themed-text-muted mb-4">
+        Notre IA lit les fiches matricules mais se trompe parfois.
+        Aidez-nous en confirmant ou corrigeant quelques transcriptions.
+    </p>
+    <div class="rounded-lg p-4 mb-8" style="background: var(--accent-subtle, rgba(30,58,95,0.08)); border-left: 3px solid var(--accent);">
+        <p class="text-sm" style="color: var(--text-secondary);">
+            <strong>Vous travaillez sur les fiches les plus difficiles.</strong>
+            Les transcriptions qui vous sont présentées sont celles où l'IA a le moins
+            confiance — votre relecture permet de récupérer ces fiches à faible précision
+            et d'améliorer le modèle pour les suivantes.
+        </p>
+    </div>
+
+    <div class="themed-card rounded-xl p-8">
+        <form id="startForm" class="space-y-6">
+
+            <div>
+                <label class="block text-sm font-semibold mb-2">Votre email</label>
+                <input type="email" id="emailInput" required placeholder="prenom.nom@email.fr"
+                    class="w-full px-4 py-3 rounded-lg text-base"
+                    style="background: var(--bg-primary); border: 1px solid var(--border); color: var(--text-primary);">
+                <p class="text-xs themed-text-muted mt-1">Uniquement pour identifier votre session. Pas de mot de passe.</p>
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold mb-2">Mode</label>
+                <div class="flex gap-4">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="radio" name="mode" value="confirm" checked class="accent-current">
+                        <span>Confirmer</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="radio" name="mode" value="correct">
+                        <span>Corriger</span>
+                    </label>
+                </div>
+                <p class="text-xs themed-text-muted mt-1">
+                    <strong>Confirmer :</strong> indiquer si la lecture est correcte ou non.<br>
+                    <strong>Corriger :</strong> idem + possibilité de saisir le bon nom.
+                </p>
+            </div>
+
+            <div>
+                <label class="block text-sm font-semibold mb-2">Combien de fiches ?</label>
+                <div class="flex gap-4">
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="radio" name="count" value="10" checked class="accent-current">
+                        <span>10</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="radio" name="count" value="25" class="accent-current">
+                        <span>25</span>
+                    </label>
+                    <label class="flex items-center gap-2 cursor-pointer">
+                        <input type="radio" name="count" value="50" class="accent-current">
+                        <span>50</span>
+                    </label>
+                </div>
+            </div>
+
+            <div>
+                <label class="flex items-start gap-3 cursor-pointer">
+                    <input type="checkbox" id="consentCheck" required class="accent-current mt-1">
+                    <span class="text-xs" style="color: var(--ink-faded); line-height: 1.5;">
+                        J'accepte que mon adresse e-mail soit utilisée pour identifier ma session de vérification.
+                        Voir la <a href="confidentialite.html" class="themed-accent hover:opacity-70">politique de confidentialité</a>.
+                    </span>
+                </label>
+            </div>
+
+            <button type="submit" class="themed-btn w-full py-3 rounded-lg font-semibold text-lg">
+                Commencer
+            </button>
+        </form>
+    </div>
+
+    <div class="mt-8 themed-text-muted text-sm text-center">
+        <p>Chaque vérification aide à rendre l'index plus fiable pour tous les généalogistes.</p>
+        <p class="mt-2">Questions ? <a href="mailto:geneaneo@gmail.com" class="themed-accent hover:opacity-80">geneaneo@gmail.com</a></p>
+    </div>
+
+</main>
+
+<footer class="px-6 py-10 text-center text-xs" style="color: var(--ink-ghost); border-top: 1px solid var(--rule);">
+    Neogenea, 2026<br>
+    <a href="mentions-legales.html" class="hover:opacity-70" style="color: var(--ink-ghost);">Mentions légales</a> · <a href="confidentialite.html" class="hover:opacity-70" style="color: var(--ink-ghost);">Confidentialité</a> · <a href="mailto:geneaneo@gmail.com" class="hover:opacity-70" style="color: var(--military);">geneaneo@gmail.com</a>
+</footer>
+
+<script>
+const S3_DATA = 'https://neogenea-ad68-matricules.s3.eu-central-1.amazonaws.com';
+const S3_SESSIONS = S3_DATA + '/curation/sessions';
+
+// Prefill the email if the visitor already did a round
+const savedEmail = localStorage.getItem('neogenea_email');
+if (savedEmail) document.getElementById('emailInput').value = savedEmail;
+
+document.getElementById('startForm').addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const email = document.getElementById('emailInput').value.trim();
+    const mode = document.querySelector('input[name="mode"]:checked').value;
+    const count = parseInt(document.querySelector('input[name="count"]:checked').value);
+
+    if (!email) return;
+
+    // Remember the email for the next round
+    localStorage.setItem('neogenea_email', email);
+
+    const btn = e.target.querySelector('button[type="submit"]');
+    btn.textContent = 'Chargement...';
+    btn.disabled = true;
+
+    try {
+        const resp = await fetch('data/review_pool.json');
+        const pool = await resp.json();
+
+        // Pick random items
+        const shuffled = pool.sort(() => Math.random() - 0.5);
+        const items = shuffled.slice(0, count);
+
+        // Create session
+        const sessionId = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+        const session = {
+            id: sessionId,
+            email: email,
+            mode: mode,
+            created: new Date().toISOString(),
+            items: items,
+            responses: [],
+        };
+
+        // Save to S3
+        const key = `curation/sessions/${sessionId}.json`;
+        await fetch(`${S3_DATA}/${key}`, {
+            method: 'PUT',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify(session),
+        });
+
+        // Redirect to review
+        window.location.href = `review.html?s=${sessionId}`;
+    } catch (err) {
+        btn.textContent = 'Erreur — Reessayer';
+        btn.disabled = false;
+        console.error(err);
+    }
+});
+</script>
+
+<script data-goatcounter="https://neogenea.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

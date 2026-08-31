@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neogenea — Flyer Institutions</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Serif+4:wght@400;600&display=swap');
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Source Serif 4', Georgia, serif; background: #f5f0e8; color: #2c1810; }
+.page {
+    width: 210mm; min-height: 297mm; margin: 0 auto; padding: 18mm 20mm;
+    display: flex; flex-direction: column;
+}
+h1 { font-family: 'Cormorant Garamond', serif; font-size: 28px; color: #8b4513; text-align: center; margin-bottom: 4px; }
+.headline { font-family: 'Cormorant Garamond', serif; font-size: 20px; color: #2c1810; text-align: center; margin-bottom: 20px; line-height: 1.3; }
+.stats { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 8px; margin: 14px 0; }
+.stat { background: #fffdf7; border: 1px solid #d4c5a9; border-radius: 8px; padding: 12px 8px; text-align: center; }
+.stat .n { font-size: 22px; font-weight: bold; color: #8b4513; font-family: 'Cormorant Garamond', serif; }
+.stat .label { font-size: 10px; color: #5c4033; }
+.section { margin: 12px 0; }
+.section h2 { font-family: 'Cormorant Garamond', serif; font-size: 17px; color: #8b4513; margin-bottom: 6px; }
+.section p, .section li { font-size: 12.5px; line-height: 1.6; }
+ul { padding-left: 18px; }
+li { margin: 3px 0; }
+.collab { background: #fffdf7; border: 1px solid #d4c5a9; border-radius: 8px; padding: 14px 16px; margin: 14px 0; }
+.collab h3 { font-family: 'Cormorant Garamond', serif; font-size: 14px; color: #8b4513; margin-bottom: 6px; }
+.collab p { font-size: 12px; line-height: 1.5; margin: 4px 0; }
+.pipeline { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 14px 0; font-size: 12px; }
+.pipeline .step { background: #fffdf7; border: 1px solid #d4c5a9; border-radius: 6px; padding: 8px 12px; text-align: center; }
+.pipeline .step .title { font-weight: bold; color: #8b4513; font-size: 11px; }
+.pipeline .step .desc { font-size: 10px; color: #5c4033; }
+.pipeline .arrow { color: #8b4513; font-size: 18px; }
+.bottom { display: flex; gap: 20px; align-items: center; margin-top: auto; padding-top: 14px; border-top: 1px solid #d4c5a9; }
+.qr { width: 90px; height: 90px; border: 2px solid #8b4513; display: flex; align-items: center; justify-content: center; font-size: 9px; color: #8b7355; flex-shrink: 0; }
+.bottom-text { flex: 1; }
+.bottom-text .contact { font-size: 14px; font-weight: bold; color: #8b4513; margin-bottom: 4px; }
+.bottom-text .detail { font-size: 12px; margin-bottom: 4px; }
+.bottom-text .trust { font-size: 10px; color: #8b7355; }
+.footer { text-align: center; font-size: 10px; color: #8b7355; margin-top: 10px; }
+@media print { .page { margin: 0; padding: 15mm; } body { background: white; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>Neogenea</h1>
+<div class="headline">Indexation automatique de fonds manuscrits<br>Une solution opérationnelle pour les fiches matricules — et au-delà</div>
+
+<div class="stats">
+    <div class="stat">
+        <div class="n">57 000</div>
+        <div class="label">Pages traitées</div>
+    </div>
+    <div class="stat">
+        <div class="n">40 000+</div>
+        <div class="label">Noms extraits</div>
+    </div>
+    <div class="stat">
+        <div class="n">99%+</div>
+        <div class="label">Seuil de publication</div>
+    </div>
+    <div class="stat">
+        <div class="n">~50 €</div>
+        <div class="label">Coût total de calcul</div>
+    </div>
+</div>
+
+<div class="section">
+    <h2>Le constat</h2>
+    <p>Des millions de pages d'archives numérisées restent inaccessibles faute d'indexation nominative. L'indexation manuelle coûte cher et mobilise des bénévoles rares. L'OCR classique échoue sur l'écriture manuscrite.</p>
+</div>
+
+<div class="section">
+    <h2>Résultats</h2>
+    <ul>
+        <li><strong>Mulhouse</strong> — 57 000 fiches matricules traitées, 40 000+ noms publiés</li>
+        <li><strong>Colmar</strong> — 53 000 pages en préparation (même pipeline)</li>
+        <li>Modèle de reconnaissance fine-tuné : <strong>88% de précision globale</strong>, publication au seuil de 99%</li>
+        <li>5 500 fiches validées manuellement (vérité terrain)</li>
+        <li>Pipeline reproductible : nouveau fonds → résultats en jours, pas en années</li>
+    </ul>
+</div>
+
+<div class="section">
+    <h2>Méthodologie</h2>
+</div>
+
+<div class="pipeline">
+    <div class="step">
+        <div class="title">Images</div>
+        <div class="desc">Archives en ligne</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="step">
+        <div class="title">Lecture IA</div>
+        <div class="desc">VLM fine-tuné</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="step">
+        <div class="title">Filtrage</div>
+        <div class="desc">Confiance &gt;99%</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="step">
+        <div class="title">Publication</div>
+        <div class="desc">Index consultable</div>
+    </div>
+    <div class="arrow">→</div>
+    <div class="step">
+        <div class="title">Vérification</div>
+        <div class="desc">Bénévoles</div>
+    </div>
+</div>
+
+<div class="collab">
+    <h3>Opportunités de collaboration</h3>
+    <p><strong>Archives :</strong> Vous avez des fonds manuscrits numérisés non indexés ? Le pipeline peut s'adapter à d'autres types de documents (état civil, registres notariaux, etc.).</p>
+    <p><strong>Plateformes :</strong> Les données structurées (nom, prénom, classe, lien source) peuvent être intégrées via export ou API.</p>
+    <p><strong>Associations :</strong> Vos relevés bénévoles sont précieux comme vérité terrain pour améliorer les modèles. Un partenariat d'échange est possible.</p>
+</div>
+
+<div class="section">
+    <h2>Spécifications techniques</h2>
+    <ul>
+        <li>Modèle : Qwen 2.5 VL 7B fine-tuné avec LoRA sur 5 500 exemples annotés</li>
+        <li>Précision : 88% exacte sur nom + prénom, publication au seuil de 99%</li>
+        <li>Inférence : ~1 img/s sur GPU cloud, coût ~0,06 centime/image</li>
+        <li>Apprentissage actif : inférence → curation humaine → ré-entraînement itératif</li>
+        <li>Code et méthodologie disponibles sur demande</li>
+    </ul>
+</div>
+
+<div class="bottom">
+    <div class="qr">[QR Code]</div>
+    <div class="bottom-text">
+        <div class="contact">Matthieu Croissant</div>
+        <div class="detail">Discutons d'une collaboration — disponible pendant le salon</div>
+        <div class="detail">neogenea.github.io</div>
+        <div class="trust">Projet indépendant, gratuit, ouvert à la collaboration<br>Source : Archives départementales du Haut-Rhin (archives68.alsace.eu)</div>
+    </div>
+</div>
+
+<div class="footer">
+    Neogenea — Fontenais Généalogie 2026
+</div>
+
+</div>
+</body>
+</html>

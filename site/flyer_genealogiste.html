@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neogenea — Flyer Généalogistes</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Source+Serif+4:wght@400;600&display=swap');
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Source Serif 4', Georgia, serif; background: #f5f0e8; color: #2c1810; }
+.page {
+    width: 210mm; min-height: 297mm; margin: 0 auto; padding: 18mm 20mm;
+    display: flex; flex-direction: column;
+}
+h1 { font-family: 'Cormorant Garamond', serif; font-size: 28px; color: #8b4513; text-align: center; margin-bottom: 4px; }
+.headline { font-family: 'Cormorant Garamond', serif; font-size: 22px; color: #2c1810; text-align: center; margin-bottom: 6px; line-height: 1.3; }
+.subhead { text-align: center; font-size: 14px; color: #5c4033; margin-bottom: 20px; }
+.hook { background: #fffdf7; border: 1px solid #d4c5a9; border-radius: 8px; padding: 16px 20px; margin: 12px 0; font-size: 15px; line-height: 1.6; text-align: center; font-style: italic; color: #5c4033; }
+.stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin: 16px 0; }
+.stat { background: #fffdf7; border: 1px solid #d4c5a9; border-radius: 8px; padding: 14px; text-align: center; }
+.stat .n { font-size: 26px; font-weight: bold; color: #8b4513; font-family: 'Cormorant Garamond', serif; }
+.stat .label { font-size: 11px; color: #5c4033; }
+.section { margin: 14px 0; }
+.section h2 { font-family: 'Cormorant Garamond', serif; font-size: 18px; color: #8b4513; margin-bottom: 6px; }
+.section p, .section li { font-size: 13px; line-height: 1.6; }
+ul { padding-left: 18px; }
+li { margin: 3px 0; }
+.example { background: #fffdf7; border-left: 3px solid #8b4513; padding: 10px 14px; margin: 12px 0; font-size: 13px; }
+.example strong { color: #8b4513; }
+.bottom { display: flex; gap: 20px; align-items: center; margin-top: auto; padding-top: 16px; border-top: 1px solid #d4c5a9; }
+.qr { width: 100px; height: 100px; border: 2px solid #8b4513; display: flex; align-items: center; justify-content: center; font-size: 9px; color: #8b7355; flex-shrink: 0; }
+.bottom-text { flex: 1; }
+.bottom-text .url { font-size: 16px; font-weight: bold; color: #8b4513; margin-bottom: 4px; }
+.bottom-text .cta { font-size: 13px; margin-bottom: 8px; }
+.bottom-text .trust { font-size: 11px; color: #8b7355; }
+.footer { text-align: center; font-size: 10px; color: #8b7355; margin-top: 12px; }
+@media print { .page { margin: 0; padding: 15mm; } body { background: white; } }
+</style>
+</head>
+<body>
+<div class="page">
+
+<h1>Neogenea</h1>
+<div class="headline">Vos ancêtres soldats du Haut-Rhin,<br>enfin accessibles</div>
+<div class="subhead">57 000 fiches matricules manuscrites indexées gratuitement</div>
+
+<div class="hook">
+    Votre arrière-grand-père a été mobilisé en Alsace.<br>
+    Sa fiche matricule existe quelque part dans des milliers de documents manuscrits.<br>
+    <strong style="color:#8b4513">En quelques secondes, retrouvez-la.</strong>
+</div>
+
+<div class="stats">
+    <div class="stat">
+        <div class="n">40 000+</div>
+        <div class="label">Soldats indexés par nom</div>
+    </div>
+    <div class="stat">
+        <div class="n">57 000</div>
+        <div class="label">Fiches matricules</div>
+    </div>
+    <div class="stat">
+        <div class="n">1893–1921</div>
+        <div class="label">Classes couvertes</div>
+    </div>
+</div>
+
+<div class="section">
+    <p>Les fiches matricules du Haut-Rhin sont une mine d'or — nom, prénom, lieu de naissance, signalement, parcours militaire complet. Mais sans connaître la classe de recrutement, impossible de retrouver un ancêtre. En Alsace, les registres sont souvent incomplets et reconstitués après les annexions.</p>
+    <p style="margin-top:8px"><strong>Neogenea résout ce problème :</strong> tapez un nom de famille et trouvez instantanément toutes les fiches correspondantes, avec lien direct vers le document original aux archives départementales.</p>
+</div>
+
+<div class="example">
+    <strong>Exemple :</strong> en cherchant « MULLER », 47 fiches apparaissent en 2 secondes, couvrant les classes de 1893 à 1921. Chaque résultat pointe vers l'image originale aux Archives du Haut-Rhin.
+</div>
+
+<div class="section">
+    <h2>Couverture</h2>
+    <ul>
+        <li><strong>Bureau de Mulhouse</strong> — 57 000 fiches indexées (classes 1893 à 1921)</li>
+        <li><strong>Bureau de Colmar</strong> — 53 000 fiches supplémentaires (en cours)</li>
+        <li>Seuls les résultats fiables (confiance &gt;99%) sont publiés</li>
+        <li>5 500 fiches déjà vérifiées manuellement par des bénévoles</li>
+    </ul>
+</div>
+
+<div class="section">
+    <h2>Aidez-nous à compléter l'index</h2>
+    <p>Vous savez lire les écritures anciennes mieux qu'une machine ? Rejoignez les bénévoles qui vérifient les transcriptions — <strong>10 minutes suffisent pour valider une dizaine de fiches.</strong></p>
+</div>
+
+<div class="bottom">
+    <div class="qr">[QR Code]</div>
+    <div class="bottom-text">
+        <div class="url">neogenea.github.io</div>
+        <div class="cta">Essayez maintenant — gratuit, sans inscription</div>
+        <div class="trust">Source : Archives départementales du Haut-Rhin (archives68.alsace.eu)<br>
+        Projet bénévole créé par Matthieu Croissant — vos données ne sont ni collectées ni revendues</div>
+    </div>
+</div>
+
+<div class="footer">
+    Neogenea — Fontenais Généalogie 2026
+</div>
+
+</div>
+</body>
+</html>

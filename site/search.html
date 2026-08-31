@@ -118,6 +118,10 @@
         <span id="searchIndexCount">…</span> soldats indexés — <span id="bureauScope">12 bureaux de recrutement</span>, classes 1882–1925.
     </p>
 
+    <!-- Shown only when the homepage map hands off with ?dept=NN, so the narrowed
+         result count is explained rather than looking like missing data. -->
+    <p id="deptScopeNote" class="themed-text-muted mb-6 hidden"></p>
+
     <div class="relative mb-6">
         <input type="text" id="searchInput" placeholder="Rechercher par nom..."
                class="w-full px-5 py-4 rounded-xl text-lg"
@@ -195,7 +199,9 @@
 </footer>
 
 <script>
-const API = 'https://z7ytu3wp78.execute-api.eu-central-1.amazonaws.com/search';
+const API_BASE = 'https://z7ytu3wp78.execute-api.eu-central-1.amazonaws.com';
+const API = API_BASE + '/search';
+const META_API = API_BASE + '/meta';
 let PAGE = 0;
 let TOTAL = 0;
 let TOTAL_PAGES = 0;
@@ -205,43 +211,108 @@ let FILTER_TIMER = null;
 let SORT_OVERRIDDEN = false; // becomes true once the user manually changes the sort select
 const PER_PAGE = 50;
 
-// Bureaux grouped by département — order drives the dropdown.
-const BUREAU_GROUPS = [
-    { dept: 'Haut-Rhin (68)',             bureaux: [['mulhouse', 'Mulhouse'], ['colmar', 'Colmar']] },
-    { dept: 'Territoire de Belfort (90)', bureaux: [['belfort', 'Belfort']] },
-    { dept: 'Doubs (25)',                 bureaux: [['besancon', 'Besançon']] },
-    { dept: 'Jura (39)',                  bureaux: [['jura', 'Lons-le-Saunier']] },
-    { dept: 'Haute-Saône (70)',           bureaux: [['vesoul', 'Vesoul']] },
-    { dept: 'Meurthe-et-Moselle (54)',    bureaux: [['nancy', 'Nancy'], ['toul', 'Toul']] },
-    { dept: 'Meuse (55)',                 bureaux: [['bar-le-duc', 'Bar-le-Duc']] },
-    { dept: 'Moselle (57)',               bureaux: [['metz', 'Metz'], ['thionville', 'Thionville'],
-                                                    ['sarreguemines', 'Sarreguemines'], ['sarrebourg', 'Sarrebourg']] },
-    { dept: 'Vosges (88)',                bureaux: [['epinal', 'Épinal'], ['neufchateau', 'Neufchâteau']] },
-];
-const ALL_BUREAUX = BUREAU_GROUPS.flatMap(g => g.bureaux);
-const SELECTED = new Set(ALL_BUREAUX.map(([id]) => id));
-// bureau id -> { label, dept }, for the origin line on each result.
-const BUREAU_META = Object.fromEntries(
-    BUREAU_GROUPS.flatMap(g => g.bureaux.map(([id, label]) => [id, { label, dept: g.dept }]))
-);
+// Bureaux, départements, labels and counts all come from GET /meta (Postgres).
+// Nothing about the coverage is hardcoded here, so a new bureau shows up after a
+// DB reload with no edit to this file. Populated by init().
+let ALL_BUREAUX = [];        // [[id, label], …] in curated order
+let BUREAU_META = {};        // id -> { label, dept } for each result's origin line
+let META_LOADED = false;     // false => we don't know the bureau list, so don't filter
+const SELECTED = new Set();
 
 async function init() {
-    buildBureauDropdown();
-    const resp = await fetch('data/stats.json');
-    const stats = await resp.json();
-    document.getElementById('searchIndexCount').textContent = stats.soldiers.toLocaleString('fr-FR');
-    document.getElementById('resultCount').textContent = stats.soldiers.toLocaleString('fr-FR') + ' soldats';
+    try {
+        applyMeta(await (await fetch(META_API)).json());
+    } catch (e) {
+        // /meta unreachable: leave the filter list empty, which getFilters()
+        // treats as "no bureau restriction" — search still works, unfiltered.
+        console.error('meta failed:', e);
+        document.getElementById('bureauScope').textContent = 'tous les bureaux';
+        document.getElementById('bureauTriggerLabel').textContent = 'Tous les bureaux';
+    }
 }
 
-function buildBureauDropdown() {
-    // Counts derive from BUREAU_GROUPS, so adding a bureau updates the prose too.
+function applyMeta(meta) {
+    // Only offer bureaux that actually have indexed rows. A bureau can sit in the
+    // registry with catalogued pages but no published transcriptions yet (mid
+    // ingest), and filtering on it would return nothing.
+    const live = meta.bureaux.filter(b => b.count > 0);
+    const depts = meta.departments.filter(d => d.count > 0);
+    ALL_BUREAUX = live.map(b => [b.bureau, b.label]);
+    BUREAU_META = Object.fromEntries(live.map(b =>
+        [b.bureau, { label: b.label, dept: `${b.dept_name} (${b.dept_code})` }]));
+    SELECTED.clear();
+    live.forEach(b => SELECTED.add(b.bureau));
+
     document.getElementById('bureauScope').textContent =
-        `${ALL_BUREAUX.length} bureaux de recrutement dans ${BUREAU_GROUPS.length} départements`;
-    document.getElementById('bureauList').innerHTML = BUREAU_GROUPS.map(g =>
-        `<div class="ms-group">${g.dept}</div>` +
-        g.bureaux.map(([id, label]) =>
+        `${live.length} bureaux de recrutement dans ${depts.length} départements`;
+
+    const s = meta.stats || {};
+    if (s.soldiers) {
+        const n = s.soldiers.toLocaleString('fr-FR');
+        document.getElementById('searchIndexCount').textContent = n;
+        document.getElementById('resultCount').textContent = n + ' soldats';
+    }
+    if (s.year_min && s.year_max) {
+        document.getElementById('yearMin').placeholder = s.year_min;
+        document.getElementById('yearMax').placeholder = s.year_max;
+        const span = document.getElementById('classScope');
+        if (span) span.textContent = `${s.year_min}–${s.year_max}`;
+    }
+    buildBureauDropdown(depts, live);
+    META_LOADED = true;
+    applyDeptFromUrl(live);
+}
+
+// ?dept=NN — how the homepage map hands off. The map is drawn per département but the
+// index is filtered per bureau, so translate: tick only the bureaux belonging to that
+// département and leave every other filter alone.
+//
+// Deliberately silent when the code matches nothing live (a département the map colours
+// as "en cours", or a hand-typed URL): falling back to the full, unfiltered search is a
+// better outcome than "0 résultats" with no explanation. The map only links départements
+// that /meta reports with a count, so this should not fire from a click.
+function applyDeptFromUrl(live) {
+    const code = new URLSearchParams(location.search).get('dept');
+    if (!code) return;
+    const want = new Set(live.filter(b => b.dept_code === code).map(b => b.bureau));
+    if (!want.size) return;
+    document.querySelectorAll('#bureauList input').forEach(cb => {
+        cb.checked = want.has(cb.value);
+    });
+    // refetch=false on purpose. Landing here must NOT kick off an unfiltered browse of the
+    // whole département — see needsQuery(): that query times out for the large ones.
+    onBureauToggle(false);
+    const d = live.find(b => b.dept_code === code);
+    const note = document.getElementById('deptScopeNote');
+    if (note && d) {
+        const n = live.filter(b => b.dept_code === code)
+                      .reduce((a, b) => a + (b.count || 0), 0);
+        note.innerHTML = `Recherche limitée à <strong>${d.dept_name} (${code})</strong> — ` +
+                         `${n.toLocaleString('fr-FR')} fiches. ` +
+                         `<a href="search.html">Chercher dans toute la France</a>`;
+        note.classList.remove('hidden');
+    }
+    document.getElementById('emptyState').classList.remove('hidden');
+}
+
+// Browsing a SUBSET of bureaux with no name typed makes the API do COUNT(*) plus a sorted
+// page over hundreds of thousands of rows, which exceeds its 15 s budget — Finistère's four
+// bureaux (440 166 fiches) reliably time out, while the same filter with a name returns in
+// under two seconds. So we don't issue that query at all: we ask for a name first.
+// One bureau alone is cheap enough (~1.7 s) and still browses normally.
+function needsQuery() {
+    const q = (CURRENT_QUERY || '').trim();
+    if (q.length >= 2) return false;
+    return META_LOADED && SELECTED.size >= 2 && SELECTED.size < ALL_BUREAUX.length;
+}
+
+function buildBureauDropdown(depts, live) {
+    const byId = Object.fromEntries(live.map(b => [b.bureau, b]));
+    document.getElementById('bureauList').innerHTML = depts.map(d =>
+        `<div class="ms-group">${d.name} (${d.code})</div>` +
+        d.bureaux.filter(id => byId[id]).map(id =>
             `<label class="ms-opt"><input type="checkbox" value="${id}" checked
-                onchange="onBureauToggle()"> ${label}</label>`
+                onchange="onBureauToggle()"> ${byId[id].label}</label>`
         ).join('')
     ).join('');
     updateBureauLabel();
@@ -260,11 +331,11 @@ function setAllBureaux(checked) {
     onBureauToggle();
 }
 
-function onBureauToggle() {
+function onBureauToggle(refetch = true) {
     SELECTED.clear();
     document.querySelectorAll('#bureauList input:checked').forEach(cb => SELECTED.add(cb.value));
     updateBureauLabel();
-    onFilterChange();
+    if (refetch) onFilterChange();
 }
 
 function updateBureauLabel() {
@@ -323,7 +394,9 @@ async function fetchResults(page) {
     const filters = getFilters();
 
     // No bureau ticked: nothing can match, so say so instead of querying.
-    if (filters.bureaux.length === 0) {
+    // Guarded on META_LOADED — an empty list because /meta failed means
+    // "no restriction known", not "the user deselected everything".
+    if (META_LOADED && filters.bureaux.length === 0) {
         document.getElementById('results').innerHTML = '';
         document.getElementById('pagination').innerHTML = '';
         document.getElementById('noResults').classList.remove('hidden');
@@ -332,13 +405,24 @@ async function fetchResults(page) {
     }
     document.getElementById('noResults').classList.add('hidden');
 
+    // Multi-bureau browse with no name: ask for one rather than issue a query that
+    // times out. Also covers the bureau dropdown, where ticking 2+ bureaux and not
+    // typing anything used to return a 500.
+    if (needsQuery()) {
+        document.getElementById('results').innerHTML = '';
+        document.getElementById('pagination').innerHTML = '';
+        document.getElementById('emptyState').classList.remove('hidden');
+        document.getElementById('resultCount').textContent = '';
+        return;
+    }
+
     document.getElementById('searchSpinner').classList.remove('hidden');
     document.getElementById('resultCount').classList.add('hidden');
     const params = new URLSearchParams({page: page});
     if (CURRENT_QUERY && CURRENT_QUERY.length >= 2) {
         params.set('q', CURRENT_QUERY);
     }
-    if (filters.bureaux.length < ALL_BUREAUX.length) {
+    if (META_LOADED && filters.bureaux.length < ALL_BUREAUX.length) {
         params.set('bureau', filters.bureaux.join(','));
     }
     params.set('sort', document.getElementById('sortSelect').value);

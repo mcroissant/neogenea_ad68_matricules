@@ -1,80 +1,132 @@
-/* Theme: Parchemin & Sepia */
-[data-theme="parchemin"] {
-    --bg-primary: #f5f0e8;
-    --bg-secondary: #fffdf7;
-    --bg-card: #fffdf7;
-    --bg-nav: #faf7f0;
-    --text-primary: #2c1810;
-    --text-secondary: #5c4033;
-    --text-muted: #8b7355;
-    --accent: #8b4513;
-    --accent-hover: #a0522d;
-    --accent-subtle: rgba(139, 69, 19, 0.1);
-    --border: #d4c5a9;
-    --border-nav: #d4c5a9;
-    --card-shadow: 0 2px 12px rgba(44, 24, 16, 0.08);
-    --font-heading: 'Cormorant Garamond', serif;
-    --font-body: 'Source Serif 4', Georgia, serif;
+/* Neogenea — Design System
+   Visual language drawn from military clerical registers:
+   ruled lines, ink hierarchies, institutional precision
+   meeting human imperfection (handwriting, aged paper) */
+
+:root {
+    --page: #f7f4ef;
+    --page-warm: #f2ede4;
+    --ink: #1c1917;
+    --ink-faded: #57534e;
+    --ink-ghost: #a8a29e;
+    --rule: #d6d3d1;
+    --rule-dark: #a8a29e;
+    --military: #1e3a5f;
+    --military-light: #2d5a88;
+    --military-subtle: rgba(30, 58, 95, 0.08);
+    --stamp: #7c2d12;
+    --stamp-light: #9a3412;
+    --success: #166534;
+    --font-display: 'Playfair Display', serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
 }
 
+[data-theme="parchemin"] {
+    --bg-primary: var(--page);
+    --bg-secondary: var(--page-warm);
+    --bg-card: #ffffff;
+    --bg-nav: var(--page);
+    --text-primary: var(--ink);
+    --text-secondary: var(--ink-faded);
+    --text-muted: var(--ink-ghost);
+    --accent: var(--military);
+    --accent-hover: var(--military-light);
+    --accent-subtle: var(--military-subtle);
+    --border: var(--rule);
+    --border-nav: var(--rule);
+    --card-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.03);
+    --font-heading: var(--font-display);
+    --font-body: var(--font-body);
+}
 
-/* Apply theme variables */
+* { box-sizing: border-box; }
+
 body {
     background-color: var(--bg-primary);
     color: var(--text-primary);
     font-family: var(--font-body);
-    transition: background-color 0.3s, color 0.3s;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
 }
 
 h1, h2, h3 {
     font-family: var(--font-heading);
     color: var(--text-primary);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
 }
 
+/* Navigation — thin ruled line, no background fill */
 .themed-nav {
     background-color: var(--bg-nav);
-    border-bottom: 1px solid var(--border-nav);
+    border-bottom: 1px solid var(--rule);
 }
 
+/* Cards — minimal, ruled border instead of shadow */
 .themed-card {
     background-color: var(--bg-card);
-    border: 1px solid var(--border);
+    border: 1px solid var(--rule);
     box-shadow: var(--card-shadow);
 }
 
-.themed-accent {
-    color: var(--accent);
-}
+.themed-accent { color: var(--accent); }
 
+/* Primary button — military blue, squared off */
 .themed-btn {
-    background-color: var(--accent);
-    color: var(--bg-primary);
+    background-color: var(--military);
+    color: #fff;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    transition: background-color 0.15s;
 }
 .themed-btn:hover {
-    background-color: var(--accent-hover);
+    background-color: var(--military-light);
 }
 
 .themed-btn-outline {
-    border: 1px solid var(--border);
+    border: 1px solid var(--rule-dark);
     color: var(--text-primary);
+    font-weight: 500;
+    transition: border-color 0.15s;
 }
 .themed-btn-outline:hover {
-    border-color: var(--accent);
+    border-color: var(--military);
+    color: var(--military);
 }
 
-.themed-text-secondary {
-    color: var(--text-secondary);
+.themed-text-secondary { color: var(--text-secondary); }
+.themed-text-muted { color: var(--text-muted); }
+.themed-border { border-color: var(--rule); }
+.themed-bg-secondary { background-color: var(--bg-secondary); }
+
+/* Mobile nav */
+.nav-toggle { display: none; }
+.nav-links { display: flex; gap: 24px; align-items: center; }
+.nav-hamburger { display: none; cursor: pointer; padding: 8px; }
+.nav-hamburger svg { width: 20px; height: 20px; }
+
+@media (max-width: 640px) {
+    .nav-hamburger { display: block; }
+    .nav-links {
+        display: none;
+        position: absolute; top: 100%; left: 0; right: 0;
+        flex-direction: column; gap: 0;
+        background: var(--bg-nav); border-bottom: 1px solid var(--rule);
+        padding: 8px 0;
+    }
+    .nav-links a { display: block; padding: 10px 24px; }
+    .nav-toggle:checked ~ .nav-links { display: flex; }
 }
 
-.themed-text-muted {
-    color: var(--text-muted);
+/* Accessible focus styles */
+input:focus, select:focus, textarea:focus {
+    outline: 2px solid var(--military);
+    outline-offset: 1px;
 }
-
-.themed-border {
-    border-color: var(--border);
+button:focus-visible, a:focus-visible {
+    outline: 2px solid var(--military);
+    outline-offset: 2px;
 }
-
-.themed-bg-secondary {
-    background-color: var(--bg-secondary);
-}
-
